@@ -12,14 +12,14 @@ BUNDLED COMPONENTS
 1. annotated-types
    Version: 0.8.0
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-fe1049884b1a
 
 2. anyio
-   Version: 4.15.1
+   Version: 4.16.0
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-5361ac9dc58f
 
@@ -122,44 +122,44 @@ BUNDLED COMPONENTS
    Legal documents: L-0f87aebe0f73
 
 17. certifi
-   Version: 2026.10.23
+   Version: 2026.11.20
    License: MPL-2.0
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-e93716da6b9c
 
 18. cffi
    Version: 2.1.1
    License: MIT-0
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-1d2438cadca3
 
 19. charset-normalizer
-   Version: 3.5.2
+   Version: 3.5.3
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-6d0d41bfe170
 
 20. colorama
    Version: 0.4.6
    License: License :: OSI Approved :: BSD License
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-cac35c02686e
 
 21. cryptography
-   Version: 50.0.2
+   Version: 51.0.0
    License: Apache-2.0 OR BSD-3-Clause
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
-   Legal documents: L-3e0c7c091a94, L-602c4c7482de, L-34cb75d73943
+   Legal documents: L-3e0c7c091a94, L-34cb75d73943, L-602c4c7482de
 
 22. distro
    Version: 1.9.0
    License: Apache License, Version 2.0
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-a8ad31b1c3f4
 
@@ -171,23 +171,23 @@ BUNDLED COMPONENTS
    Legal documents: L-a296f423c0d3
 
 24. google-auth
-   Version: 2.62.0
+   Version: 2.63.3
    License: Apache 2.0
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-50e6751797c5
 
 25. google-genai
-   Version: 2.33.0
+   Version: 3.7.0
    License: Apache-2.0
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-50e6751797c5
 
 26. h11
    Version: 0.16.0
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-37db5bb85926
 
@@ -205,724 +205,703 @@ BUNDLED COMPONENTS
    Provider: Microsoft
    Legal documents: L-4319f2fc2c63, L-eb2375b37d75
 
-29. httpcore
-   Version: 1.0.9
+29. httpcore2
+   Version: 2.17.1
    License: BSD-3-Clause
-   Source type: site-packages
-   Provider: not recorded
-   Legal documents: L-fdcb59154c74
-
-30. httpcore2
-   Version: 2.16.0
-   License: BSD-3-Clause
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-c4df125c807b
 
-31. httpx
-   Version: 0.28.1
+30. httpx2
+   Version: 2.17.1
    License: BSD-3-Clause
-   Source type: site-packages
-   Provider: not recorded
-   Legal documents: L-4ec59d544f12
-
-32. httpx2
-   Version: 2.16.0
-   License: BSD-3-Clause
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-7e7d6dbaf7fe
 
-33. Humanizer.Core
+31. Humanizer.Core
    Version: 2.14.1
    License: MIT
    Source type: dotnet-package
    Provider: Mehdi Khalili, Claire Novotny
    Legal documents: L-1b57d7a9abb6
 
-34. idna
-   Version: 3.20
+32. idna
+   Version: 3.21
    License: BSD-3-Clause
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-1a9a4f0e3d47
 
-35. Inter
+33. Inter
    Version: 3.019
    License: OFL-1.1
    Source type: embedded-asset
    Provider: The Inter Project Authors
    Legal documents: L-5cfd4b1a4302
 
-36. JetBrains Mono
+34. JetBrains Mono
    Version: 2.211
    License: OFL-1.1
    Source type: embedded-asset
    Provider: The JetBrains Mono Project Authors
    Legal documents: L-c1ab7c666206
 
-37. jiter
-   Version: 0.18.0
+35. jiter
+   Version: 0.19.0
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-7c7134b9f7b9
 
-38. Json.More.Net
+36. Json.More.Net
    Version: 2.1.1
    License: MIT
    Source type: dotnet-package
    Provider: Greg Dennis
    Legal documents: L-baebca030909
 
-39. JsonPointer.Net
+37. JsonPointer.Net
    Version: 5.3.1
    License: MIT
    Source type: dotnet-package
    Provider: Greg Dennis
    Legal documents: L-baebca030909
 
-40. JsonSchema.Net
+38. JsonSchema.Net
    Version: 7.4.0
    License: MIT
    Source type: dotnet-package
    Provider: Greg Dennis
    Legal documents: L-baebca030909
 
-41. Lucide
+39. Lucide
    Version: 1.48.0
    License: ISC AND MIT
    Source type: embedded-asset
    Provider: Lucide Icons and Contributors
    Legal documents: L-b495047bd93a
 
-42. Markdig.Signed
+40. Markdig.Signed
    Version: 0.44.0
    License: BSD-2-Clause
    Source type: dotnet-package
    Provider: Alexandre Mutel
    Legal documents: L-9606385fa9e0
 
-43. markdown-it-py
-   Version: 4.2.0
+41. markdown-it-py
+   Version: 4.3.0
    License: License :: OSI Approved :: MIT License
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-4a2260d6e2cd, L-792c48c5a849
 
-44. mdurl
+42. mdurl
    Version: 0.1.2
    License: License :: OSI Approved :: MIT License
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-7c605df6e286
 
-45. MicroCom.Runtime
+43. MicroCom.Runtime
    Version: 0.11.6
    License: MIT
    Source type: dotnet-package
    Provider: MicroCom.Runtime
    Legal documents: L-b55cda818ffa
 
-46. Microsoft.ApplicationInsights
+44. Microsoft.ApplicationInsights
    Version: 2.23.0
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-76475c17c79b
 
-47. Microsoft.Bcl.AsyncInterfaces
+45. Microsoft.Bcl.AsyncInterfaces
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-48. Microsoft.CodeAnalysis.Common
+46. Microsoft.CodeAnalysis.Common
    Version: 5.0.0
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-af2fe9392f06
 
-49. Microsoft.CodeAnalysis.CSharp
+47. Microsoft.CodeAnalysis.CSharp
    Version: 5.0.0
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-af2fe9392f06
 
-50. Microsoft.Extensions.ObjectPool
+48. Microsoft.Extensions.ObjectPool
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-6f255652633e
 
-51. Microsoft.Management.Infrastructure
+49. Microsoft.Management.Infrastructure
    Version: 3.0.0
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-52. Microsoft.Management.Infrastructure.CimCmdlets
+50. Microsoft.Management.Infrastructure.CimCmdlets
    Version: 7.6.6
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-53. Microsoft.Management.Infrastructure.Runtime.Win
+51. Microsoft.Management.Infrastructure.Runtime.Win
    Version: 3.0.0
    License: see LICENSE.txt of the package
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-6b39d18b4151
 
-54. Microsoft.NETCore.App.Runtime.win-x64
-   Version: 10.0.14
+52. Microsoft.NETCore.App.Runtime.win-x64
+   Version: 10.0.15
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-cfc21f5e8bd6, L-c6926930d018
 
-55. Microsoft.PowerShell.Commands.Diagnostics
+53. Microsoft.PowerShell.Commands.Diagnostics
    Version: 7.6.6
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-56. Microsoft.PowerShell.Commands.Management
+54. Microsoft.PowerShell.Commands.Management
    Version: 7.6.6
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-57. Microsoft.PowerShell.Commands.Utility
+55. Microsoft.PowerShell.Commands.Utility
    Version: 7.6.6
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-58. Microsoft.PowerShell.ConsoleHost
+56. Microsoft.PowerShell.ConsoleHost
    Version: 7.6.6
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-59. Microsoft.PowerShell.CoreCLR.Eventing
+57. Microsoft.PowerShell.CoreCLR.Eventing
    Version: 7.6.6
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-60. Microsoft.PowerShell.MarkdownRender
+58. Microsoft.PowerShell.MarkdownRender
    Version: 7.2.1
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-61. Microsoft.PowerShell.Native
+59. Microsoft.PowerShell.Native
    Version: 700.0.0
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-62. Microsoft.PowerShell.SDK
+60. Microsoft.PowerShell.SDK
    Version: 7.6.6
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-63. Microsoft.PowerShell.Security
+61. Microsoft.PowerShell.Security
    Version: 7.6.6
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-64. Microsoft.Security.Extensions
+62. Microsoft.Security.Extensions
    Version: 1.4.0
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-65. Microsoft.Win32.Registry.AccessControl
+63. Microsoft.Win32.Registry.AccessControl
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-66. Microsoft.Win32.SystemEvents
+64. Microsoft.Win32.SystemEvents
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-67. Microsoft.Windows.Compatibility
+65. Microsoft.Windows.Compatibility
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-5f1c08dad55c
 
-68. Microsoft.WSMan.Management
+66. Microsoft.WSMan.Management
    Version: 7.6.6
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-69. Microsoft.WSMan.Runtime
+67. Microsoft.WSMan.Runtime
    Version: 7.6.6
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-70. Newtonsoft.Json
+68. Newtonsoft.Json
    Version: 13.0.4
    License: MIT
    Source type: dotnet-package
    Provider: James Newton-King
    Legal documents: L-d7f83bbea326
 
-71. openai
-   Version: 3.41.0
+69. openai
+   Version: 3.63.0
    License: Apache-2.0
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-154759c1e9eb, L-fb3496291624
 
-72. packaging
-   Version: 26.3
+70. packaging
+   Version: 26.4
    License: Apache-2.0 OR BSD-2-Clause
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
-   Legal documents: L-cad1ef5bd340, L-b70e7e9b742f, L-bb28c48e3e07
+   Legal documents: L-cad1ef5bd340, L-bb28c48e3e07, L-b70e7e9b742f
 
-73. pip
-   Version: 26.2.2
-   License: MIT
-   Source type: site-packages
-   Provider: not recorded
-   Legal documents: L-deed7c17a431, L-b80816b0d530, L-a8ad31b1c3f4, L-e93716da6b9c, L-1a9a4f0e3d47, L-a9d66f1d526d, L-81932e77fef4, L-cad1ef5bd340, L-f388fd38cad1, L-33be7b7e8fa4, L-808e10c8a6ab, L-130e3a64d5fd, L-29e0fd62e929, L-b70e7e9b742f, L-86da0f01aeae, L-1b22b049b526, L-86eeee87be2a, L-bb28c48e3e07, L-634300a669d4, L-9e9824923444, L-4eb1fb1705e2
-
-74. pyasn1
+71. pyasn1
    Version: 0.6.5
    License: BSD-2-Clause
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-07538c4a2098
 
-75. pyasn1_modules
+72. pyasn1_modules
    Version: 0.4.2
    License: BSD
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-07538c4a2098
 
-76. pycparser
+73. pycparser
    Version: 3.12
    License: BSD-3-Clause
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-5be5ebd3dece
 
-77. pydantic
-   Version: 2.14.1
+74. pydantic
+   Version: 2.14.4
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-a9e186f3ca16
 
-78. pydantic_core
-   Version: 2.50.1
+75. pydantic_core
+   Version: 2.50.5
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-2afdd30d54b4
 
-79. Pygments
+76. Pygments
    Version: 2.21.0
    License: BSD-2-Clause
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
-   Legal documents: L-a9d66f1d526d, L-ea74b9158f45
+   Legal documents: L-ea74b9158f45, L-a9d66f1d526d
 
-80. Python Embedded
+77. Python Embedded
    Version: 3.12.x
    License: PSF License Version 2 and bundled third-party notices
    Source type: baseline-runtime
    Provider: not recorded
    Legal documents: L-f6fa51e9cc3f
 
-81. PyYAML
-   Version: 6.0.3
+78. PyYAML
+   Version: 6.0.4
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-8d3928f9dc44
 
-82. requests
+79. requests
    Version: 2.34.2
    License: Apache-2.0
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-81932e77fef4, L-f5110972deda
 
-83. rich
+80. rich
    Version: 15.0.0
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-deed7c17a431
 
-84. runtime.native.System.Data.SqlClient.sni
+81. runtime.native.System.Data.SqlClient.sni
    Version: 4.4.0
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-cfc21f5e8bd6, L-43af03efb295
 
-85. runtime.win-x64.runtime.native.System.Data.SqlClient.sni
+82. runtime.win-x64.runtime.native.System.Data.SqlClient.sni
    Version: 4.4.0
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-52bd2f19fdfd
 
-86. setuptools
+83. setuptools
    Version: 84.2.1
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
-   Legal documents: L-86da0f01aeae, L-6557adc4bc1d, L-b80816b0d530, L-5a57cb4db85e, L-cad1ef5bd340, L-30c236186791, L-b70e7e9b742f, L-29e0fd62e929, L-9755a1851966, L-09f1c8c9e941, L-bb28c48e3e07, L-458502e12d97, L-2dddf0881829, L-09c9bcea95ca
+   Legal documents: L-458502e12d97, L-9755a1851966, L-5a57cb4db85e, L-09f1c8c9e941, L-cad1ef5bd340, L-bb28c48e3e07, L-b70e7e9b742f, L-29e0fd62e929, L-b80816b0d530, L-30c236186791, L-2dddf0881829, L-09c9bcea95ca, L-86da0f01aeae, L-6557adc4bc1d
 
-87. SkiaSharp
+84. SkiaSharp
    Version: 3.119.4
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-4319f2fc2c63
 
-88. SkiaSharp.NativeAssets.Win32
+85. SkiaSharp.NativeAssets.Win32
    Version: 3.119.4
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-4319f2fc2c63, L-eb2375b37d75
 
-89. sniffio
+86. sniffio
    Version: 1.3.1
    License: MIT OR Apache-2.0
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
-   Legal documents: L-652c878488d1, L-3e6dae555eb9, L-50e6751797c5
+   Legal documents: L-652c878488d1, L-50e6751797c5, L-3e6dae555eb9
 
-90. System.CodeDom
+87. System.CodeDom
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-91. System.ComponentModel.Composition
+88. System.ComponentModel.Composition
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-92. System.ComponentModel.Composition.Registration
+89. System.ComponentModel.Composition.Registration
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-93. System.Configuration.ConfigurationManager
+90. System.Configuration.ConfigurationManager
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-94. System.Data.Odbc
+91. System.Data.Odbc
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-95. System.Data.OleDb
+92. System.Data.OleDb
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-96. System.Data.SqlClient
+93. System.Data.SqlClient
    Version: 4.9.1
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-0d3ce3c026c1
 
-97. System.Diagnostics.EventLog
+94. System.Diagnostics.EventLog
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-98. System.Diagnostics.PerformanceCounter
+95. System.Diagnostics.PerformanceCounter
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-99. System.DirectoryServices
+96. System.DirectoryServices
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-100. System.DirectoryServices.AccountManagement
+97. System.DirectoryServices.AccountManagement
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-101. System.DirectoryServices.Protocols
+98. System.DirectoryServices.Protocols
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-102. System.Drawing.Common
+99. System.Drawing.Common
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-cfc21f5e8bd6, L-8750e8af0d78
 
-103. System.IO.Packaging
+100. System.IO.Packaging
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-104. System.IO.Ports
+101. System.IO.Ports
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-105. System.Management
+102. System.Management
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-106. System.Management.Automation
+103. System.Management.Automation
    Version: 7.6.6
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-882c3d656c34
 
-107. System.Net.Http.WinHttpHandler
+104. System.Net.Http.WinHttpHandler
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-108. System.Reflection.Context
+105. System.Reflection.Context
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-109. System.Runtime.Caching
+106. System.Runtime.Caching
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-110. System.Security.Cryptography.Pkcs
+107. System.Security.Cryptography.Pkcs
    Version: 10.0.13
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-111. System.Security.Cryptography.ProtectedData
+108. System.Security.Cryptography.ProtectedData
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-112. System.Security.Cryptography.Xml
+109. System.Security.Cryptography.Xml
    Version: 10.0.13
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-113. System.Security.Permissions
+110. System.Security.Permissions
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-114. System.ServiceModel.Http
+111. System.ServiceModel.Http
    Version: 10.0.652802
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-cfc21f5e8bd6, L-f6edb4d00a27
 
-115. System.ServiceModel.NetFramingBase
+112. System.ServiceModel.NetFramingBase
    Version: 10.0.652802
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-cfc21f5e8bd6, L-f6edb4d00a27
 
-116. System.ServiceModel.NetTcp
+113. System.ServiceModel.NetTcp
    Version: 10.0.652802
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-cfc21f5e8bd6, L-f6edb4d00a27
 
-117. System.ServiceModel.Primitives
+114. System.ServiceModel.Primitives
    Version: 10.0.652802
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-cfc21f5e8bd6, L-f6edb4d00a27
 
-118. System.ServiceModel.Syndication
+115. System.ServiceModel.Syndication
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-119. System.ServiceProcess.ServiceController
+116. System.ServiceProcess.ServiceController
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-120. System.Speech
+117. System.Speech
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-121. System.Web.Services.Description
+118. System.Web.Services.Description
    Version: 8.1.2
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-cfc21f5e8bd6, L-f6edb4d00a27
 
-122. System.Windows.Extensions
+119. System.Windows.Extensions
    Version: 10.0.5
    License: MIT
    Source type: dotnet-package
    Provider: Microsoft
    Legal documents: L-c6926930d018
 
-123. tenacity
+120. tenacity
    Version: 9.1.4
    License: Apache 2.0
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-50e6751797c5
 
-124. Tmds.DBus.Protocol
+121. Tmds.DBus.Protocol
    Version: 0.94.1
    License: MIT
    Source type: dotnet-package
    Provider: Tom Deseyn
    Legal documents: L-db2c46998b8b
 
-125. tqdm
+122. tqdm
    Version: 4.70.1
    License: MPL-2.0 AND MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-fcff87c3a47c
 
-126. truststore
+123. truststore
    Version: 0.10.5
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-33be7b7e8fa4
 
-127. typing_extensions
+124. typing_extensions
    Version: 4.16.0
    License: PSF-2.0
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-3b2f81fe21d1
 
-128. typing-inspection
-   Version: 0.4.4
+125. typing-inspection
+   Version: 0.4.5
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-804b59b25f2c
 
-129. urllib3
+126. urllib3
    Version: 2.8.0
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-130e3a64d5fd
 
-130. websockets
-   Version: 17.3
+127. websockets
+   Version: 17.4
    License: BSD-3-Clause
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-3d6a0c050d8b
 
-131. wheel
+128. wheel
    Version: 0.48.0
    License: MIT
-   Source type: site-packages
+   Source type: wheelhouse
    Provider: not recorded
    Legal documents: L-30c236186791
 
@@ -932,10 +911,10 @@ None registered.
 CONSOLIDATED LEGAL DOCUMENTS
 ================================================================================
 
-[L-07538c4a2098] LICENSE_1rst
+[L-07538c4a2098] LICENSE.rst
 SHA256: 07538c4a209865151151b3269321cb1fc327dca522d0fc848e620d876e67ecab
 Components: pyasn1, pyasn1_modules
-Captured from: pyasn1-0.6.5/LICENSE_1rst
+Captured from: pyasn1-0.6.5/LICENSE.rst
 --------------------------------------------------------------------------------
 Copyright (c) 2005-2020, Ilya Etingof <etingof@gmail.com>
 All rights reserved.
@@ -964,10 +943,10 @@ POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-09c9bcea95ca] NOTICE_3.txt
+[L-09c9bcea95ca] NOTICE_1.txt
 SHA256: 09c9bcea95ca086f8bc5bed174e40bc835b297d40fb5f86bbbb570fe0a5581a7
 Components: setuptools
-Captured from: setuptools-84.2.1/NOTICE_3.txt
+Captured from: setuptools-84.2.1/NOTICE_1.txt
 --------------------------------------------------------------------------------
 The code contained in this directory was automatically generated using the
 following command:
@@ -1410,10 +1389,10 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 ================================================================================
 
-[L-09f1c8c9e941] LICENSE_16.txt
+[L-09f1c8c9e941] LICENSE_3.txt
 SHA256: 09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46
 Components: setuptools
-Captured from: setuptools-84.2.1/LICENSE_16.txt
+Captured from: setuptools-84.2.1/LICENSE_3.txt
 --------------------------------------------------------------------------------
 Copyright (c) 2012 Erik Rose
 
@@ -1502,10 +1481,10 @@ THE SOFTWARE.
 
 ================================================================================
 
-[L-130e3a64d5fd] LICENSE_1txt
+[L-130e3a64d5fd] LICENSE.txt
 SHA256: 130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686
-Components: pip, urllib3
-Captured from: pip-26.2.2/LICENSE_1txt
+Components: urllib3
+Captured from: urllib3-2.8.0/LICENSE.txt
 --------------------------------------------------------------------------------
 MIT License
 
@@ -1531,10 +1510,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-154759c1e9eb] LICENSE_2.txt
+[L-154759c1e9eb] LICENSE
 SHA256: 154759c1e9eb58e42643ee43ec59d556def4d1d702d911a484c469e02f85dd5d
 Components: openai
-Captured from: openai-3.41.0/LICENSE_2.txt
+Captured from: openai-3.63.0/LICENSE
 --------------------------------------------------------------------------------
 Copyright © 2025, Karen Petrosyan.
 All rights reserved.
@@ -1566,10 +1545,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-1a9a4f0e3d47] LICENSE_1md
+[L-1a9a4f0e3d47] LICENSE.md
 SHA256: 1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04
-Components: idna, pip
-Captured from: idna-3.20/LICENSE_1md
+Components: idna
+Captured from: idna-3.21/LICENSE.md
 --------------------------------------------------------------------------------
 BSD 3-Clause License
 
@@ -1602,35 +1581,6 @@ PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
 LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
 NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-================================================================================
-
-[L-1b22b049b526] LICENSE_11.txt
-SHA256: 1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154
-Components: pip
-Captured from: pip-26.2.2/LICENSE_11.txt
---------------------------------------------------------------------------------
-The MIT License (MIT)
-
-Copyright (c) 2017 Thomas Kluyver
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
 
 ================================================================================
 
@@ -1667,10 +1617,10 @@ THE SOFTWARE.
 
 ================================================================================
 
-[L-1d2438cadca3] LICENSE_1.txt
+[L-1d2438cadca3] LICENSE
 SHA256: 1d2438cadca31cb11257f8440703766e42c995202aa27e7f629f9a79a8b5c07f
 Components: cffi
-Captured from: cffi-2.1.1/LICENSE_1.txt
+Captured from: cffi-2.1.1/LICENSE
 --------------------------------------------------------------------------------
 Except when otherwise stated (look for LICENSE files in directories or
 information at the beginning of each file) all software and
@@ -1696,10 +1646,10 @@ documentation is licensed as follows:
 
 ================================================================================
 
-[L-29e0fd62e929] LICENSE_9.txt
+[L-29e0fd62e929] LICENSE_5.txt
 SHA256: 29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6
-Components: pip, setuptools
-Captured from: pip-26.2.2/LICENSE_9.txt
+Components: setuptools
+Captured from: setuptools-84.2.1/LICENSE_5.txt
 --------------------------------------------------------------------------------
 MIT License
 
@@ -1725,10 +1675,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-2afdd30d54b4] LICENSE_1.txt
+[L-2afdd30d54b4] LICENSE
 SHA256: 2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a
 Components: pydantic_core
-Captured from: pydantic-core-2.50.1/LICENSE_1.txt
+Captured from: pydantic-core-2.50.5/LICENSE
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -1754,10 +1704,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-2dddf0881829] NOTICE_2.txt
+[L-2dddf0881829] NOTICE
 SHA256: 2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8
 Components: setuptools
-Captured from: setuptools-84.2.1/NOTICE_2.txt
+Captured from: setuptools-84.2.1/NOTICE
 --------------------------------------------------------------------------------
 The following files include code from opensource projects
 (either as direct copies or modified versions):
@@ -1772,10 +1722,10 @@ The following files include code from opensource projects
 
 ================================================================================
 
-[L-30c236186791] LICENSE_1txt
+[L-30c236186791] LICENSE.txt
 SHA256: 30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654
 Components: setuptools, wheel
-Captured from: setuptools-84.2.1/LICENSE_1txt
+Captured from: setuptools-84.2.1/LICENSE.txt
 --------------------------------------------------------------------------------
 MIT License
 
@@ -1801,10 +1751,10 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 
-[L-33be7b7e8fa4] LICENSE_8.txt
+[L-33be7b7e8fa4] LICENSE
 SHA256: 33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca
-Components: pip, truststore
-Captured from: pip-26.2.2/LICENSE_8.txt
+Components: truststore
+Captured from: truststore-0.10.5/LICENSE
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -1830,10 +1780,10 @@ THE SOFTWARE.
 
 ================================================================================
 
-[L-34cb75d73943] LICENSE_1APACHE
+[L-34cb75d73943] LICENSE.APACHE
 SHA256: 34cb75d73943f10a7f9a3b0e3e7bf8ef271065eedcb0d47481e7c831b637aeae
 Components: cryptography
-Captured from: cryptography-50.0.2/LICENSE_1APACHE
+Captured from: cryptography-51.0.0/LICENSE.APACHE
 --------------------------------------------------------------------------------
 Apache License
                            Version 2.0, January 2004
@@ -2039,10 +1989,10 @@ Apache License
 
 ================================================================================
 
-[L-37db5bb85926] LICENSE_1txt
+[L-37db5bb85926] LICENSE.txt
 SHA256: 37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361
 Components: h11
-Captured from: h11-0.16.0/LICENSE_1txt
+Captured from: h11-0.16.0/LICENSE.txt
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -2069,10 +2019,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 
-[L-3b2f81fe21d1] LICENSE_1.txt
+[L-3b2f81fe21d1] LICENSE
 SHA256: 3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf
 Components: typing_extensions
-Captured from: typing-extensions-4.16.0/LICENSE_1.txt
+Captured from: typing-extensions-4.16.0/LICENSE
 --------------------------------------------------------------------------------
 A. HISTORY OF THE SOFTWARE
 ==========================
@@ -2356,10 +2306,10 @@ PERFORMANCE OF THIS SOFTWARE.
 
 ================================================================================
 
-[L-3d6a0c050d8b] LICENSE_1.txt
+[L-3d6a0c050d8b] LICENSE
 SHA256: 3d6a0c050d8bec52fabad502e45fb25bd02bcadbd70dea34d447b6a0ff4e6da8
 Components: websockets
-Captured from: websockets-17.3/LICENSE_1.txt
+Captured from: websockets-17.4/LICENSE
 --------------------------------------------------------------------------------
 Copyright (c) Aymeric Augustin and contributors
 
@@ -2388,10 +2338,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-3e0c7c091a94] LICENSE_1.txt
+[L-3e0c7c091a94] LICENSE
 SHA256: 3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb
 Components: cryptography
-Captured from: cryptography-50.0.2/LICENSE_1.txt
+Captured from: cryptography-51.0.0/LICENSE
 --------------------------------------------------------------------------------
 This software is made available under the terms of *either* of the licenses
 found in LICENSE.APACHE or LICENSE.BSD. Contributions to cryptography are made
@@ -2399,10 +2349,10 @@ under the terms of *both* these licenses.
 
 ================================================================================
 
-[L-3e6dae555eb9] LICENSE_1MIT
+[L-3e6dae555eb9] LICENSE.MIT
 SHA256: 3e6dae555eb92787fc82d1d48355677f454c7f65aeb38d3f9e72bf9a3daf034b
 Components: sniffio
-Captured from: sniffio-1.3.1/LICENSE_1MIT
+Captured from: sniffio-1.3.1/LICENSE.MIT
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -2688,10 +2638,10 @@ purpose.
 
 ================================================================================
 
-[L-458502e12d97] LICENSE_17.txt
+[L-458502e12d97] LICENSE
 SHA256: 458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04
 Components: setuptools
-Captured from: setuptools-84.2.1/LICENSE_17.txt
+Captured from: setuptools-84.2.1/LICENSE
 --------------------------------------------------------------------------------
 Apache License
 Version 2.0, January 2004
@@ -2769,10 +2719,10 @@ limitations under the License.
 
 ================================================================================
 
-[L-4a2260d6e2cd] LICENSE_1.txt
+[L-4a2260d6e2cd] LICENSE
 SHA256: 4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484
 Components: markdown-it-py
-Captured from: markdown-it-py-4.2.0/LICENSE_1.txt
+Captured from: markdown-it-py-4.3.0/LICENSE
 --------------------------------------------------------------------------------
 MIT License
 
@@ -2798,926 +2748,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-4eb1fb1705e2] AUTHORS.txt
-SHA256: 4eb1fb1705e2def898e81bcba19c3aac80620d27ba3569d6a6df7b4629d1b5c2
-Components: pip
-Captured from: pip-26.2.2/AUTHORS.txt
---------------------------------------------------------------------------------
-@Switch01
-A_Rog
-Aakanksha Agrawal
-Aarni Koskela
-abdul rawoof
-Abdul Rawoof Khan
-Abhinav Sagar
-ABHYUDAY PRATAP SINGH
-abs51295
-AceGentile
-Adam Chainz
-Adam Tse
-Adam Turner
-Adam Wentz
-admin
-Adolfo Ochagavía
-Adrien Morison
-Agus
-ahayrapetyan
-Ahilya
-AinsworthK
-Akash Srivastava
-Alan Yee
-Albert Tugushev
-Albert-Guan
-albertg
-Alberto Sottile
-Aleks Bunin
-Ales Erjavec
-Alessandro Molina
-Alethea Flowers
-Alex Gaynor
-Alex Grönholm
-Alex Hedges
-Alex Loosley
-Alex Morega
-Alex Stachowiak
-Alexander Regueiro
-Alexander Shtyrov
-Alexandre Conrad
-Alexey Popravka
-Aleš Erjavec
-Alli
-Aman
-Ami Fischman
-Ananya Maiti
-Anatoly Techtonik
-Anders Kaseorg
-Andre Aguiar
-Andrea Corna
-Andreas Lutro
-Andrei Geacar
-Andrew Gaul
-Andrew Shymanel
-Andrey Bienkowski
-Andrey Bulgakov
-Andrés Delfino
-Andy Freeland
-Andy Kluger
-Ani Hayrapetyan
-Aniruddha Basak
-Anish Tambe
-Anrs Hu
-Anthony Sottile
-Antoine Lambert
-Antoine Musso
-Anton Ovchinnikov
-Anton Patrushev
-Anton Zelenov
-Antonio Alvarado Hernandez
-Antony Lee
-Antti Kaihola
-Anubhav Patel
-Anudit Nagar
-Anuj Godase
-AQNOUCH Mohammed
-AraHaan
-Aren Siekmeier
-arena
-arenasys
-Arindam Choudhury
-Armin Ronacher
-Arnon Yaari
-Artem
-Arun Babu Neelicattu
-Ashley Manton
-Ashwin Ramaswami
-atse
-Atsushi Odagiri
-Avinash Karhana
-Avner Cohen
-Awit (Ah-Wit) Ghirmai
-Baptiste Mispelon
-Barney Gale
-barneygale
-Bartek Ogryczak
-Bastian Venthur
-Ben Bodenmiller
-Ben Darnell
-Ben Hoyt
-Ben Mares
-Ben Rosser
-Bence Nagy
-Benjamin Peterson
-Benjamin VanEvery
-Benoit Pierre
-Berker Peksag
-Bernard
-Bernard Tyers
-Bernardo B. Marques
-Bernhard M. Wiedemann
-Bertil Hatt
-Bhavam Vidyarthi
-Blazej Michalik
-Bogdan Opanchuk
-BorisZZZ
-Brad Erickson
-Bradley Ayers
-Bradley Reynolds
-Branch Vincent
-Brandon L. Reiss
-Brandt Bucher
-Brannon Dorsey
-Brett Randall
-Brett Rosen
-Brian Cristante
-Brian Rosner
-briantracy
-BrownTruck
-Bruno Oliveira
-Bruno Renié
-Bruno S
-Bstrdsmkr
-Buck Golemon
-burrows
-Bussonnier Matthias
-bwoodsend
-c22
-Caleb Brown
-Caleb Martinez
-Calvin Smith
-Carl Meyer
-Carlos Liam
-Carol Willing
-Carter Thayer
-Cass
-Chandrasekhar Atina
-Charlie Marsh
-charwick
-Chih-Hsuan Yen
-Chris Brinker
-Chris Hunt
-Chris Jerdonek
-Chris Kuehl
-Chris Markiewicz
-Chris McDonough
-Chris Pawley
-Chris Pryer
-Chris Wolfe
-Christian Clauss
-Christian Heimes
-Christian Oudard
-Christoph Reiter
-Christopher Hunt
-Christopher Snyder
-chrysle
-cjc7373
-Clark Boylan
-Claudio Jolowicz
-Clay McClure
-Cody
-Cody Soyland
-Colin Watson
-Collin Anderson
-Connor Osborn
-Cooper Lees
-Cooper Ry Lees
-Cory Benfield
-Cory Wright
-Craig Kerstiens
-Cristian Sorinel
-Cristina
-Cristina Muñoz
-ctg123
-Curtis Doty
-cytolentino
-Daan De Meyer
-Dale
-Damian
-Damian Quiroga
-Damian Shaw
-Dan Black
-Dan Savilonis
-Dan Sully
-Dane Hillard
-daniel
-Daniel Collins
-Daniel Hahler
-Daniel Hollas
-Daniel Holth
-Daniel Jost
-Daniel Katz
-Daniel Shaulov
-Daniele Esposti
-Daniele Nicolodi
-Daniele Procida
-Daniil Konovalenko
-Danny Hermes
-Danny McClanahan
-Darren Kavanagh
-Dav Clark
-Dave Abrahams
-Dave Jones
-David Aguilar
-David Black
-David Bordeynik
-David Caro
-David D Lowe
-David Evans
-David Hewitt
-David Linke
-David Poggi
-David Poznik
-David Pursehouse
-David Runge
-David Tucker
-David Wales
-Davidovich
-Dayna Blackwell
-ddelange
-Deepak Sharma
-Deepyaman Datta
-Denis Roussel (ACSONE)
-Denise Yu
-dependabot[bot]
-dereksz
-derwolfe
-Desetude
-developer
-Devesh Kumar
-Devesh Kumar Singh
-devsagul
-Dewank Pant
-Diego Caraballo
-Diego Ramirez
-DiegoCaraballo
-Dimitri Merejkowsky
-Dimitri Papadopoulos
-Dimitri Papadopoulos Orfanos
-Dirk Stolle
-dkjsone
-Dmitrii Sutiagin
-Dmitry Gladkov
-Dmitry Volodin
-Domen Kožar
-Dominic Davis-Foster
-Donald Stufft
-Dongweiming
-doron zarhi
-Dos Moonen
-Douglas Thor
-DrFeathers
-Dustin Ingram
-Dustin Rodrigues
-Dwayne Bailey
-Ed Morley
-Edgar Ramírez
-Edgar Ramírez Mondragón
-Ee Durbin
-Efflam Lemaillet
-efflamlemaillet
-Eitan Adler
-ekristina
-elainechan
-Eli Schwartz
-Elisha Hollander
-Ellen Marie Dash
-Emil Burzo
-Emil Styrke
-Emmanuel Arias
-Endoh Takanao
-enoch
-Erdinc Mutlu
-Eric Cousineau
-Eric Gillingham
-Eric Hanchrow
-Eric Hopper
-Erik M. Bray
-Erik Rose
-Erwin Janssen
-Eugene Vereshchagin
-everdimension
-Federico
-Felipe Peter
-Felix Yan
-fiber-space
-Filip Kokosiński
-Filipe Laíns
-Finn Womack
-finnagin
-Flavio Amurrio
-Florian Briand
-Florian Rathgeber
-Francesco
-Francesco Montesano
-Fredrik Orderud
-Fredrik Roubert
-Frost Ming
-Gabriel Curio
-Gabriel de Perthuis
-Garry Polley
-gavin
-gdanielson
-Gene Wood
-Geoffrey Sneddon
-George Margaritis
-George Song
-Georgi Valkov
-Georgy Pchelkin
-Gertjan van Zwieten
-ghost
-Giancarlo Cicellyn Comneno
-Giftlin Rajaiah
-gizmoguy1
-gkdoc
-Godefroid Chapelle
-Gopinath M
-GOTO Hayato
-gousaiyang
-gpiks
-Greg Roodt
-Greg Ward
-Guido Diepen
-Guilherme Espada
-Guillaume Seguin
-gutsytechster
-Guy Rozendorn
-Guy Tuval
-gzpan123
-Hanjun Kim
-Hari Charan
-Harsh Vardhan
-Harsha Sai
-harupy
-Harutaka Kawamura
-Hasan-8326
-hauntsaninja
-Henrich Hartzer
-Henry Schreiner
-Herbert Pfennig
-Holly Stotelmyer
-Honnix
-Hsiaoming Yang
-Hugo
-Hugo Lopes Tavares
-Hugo van Kemenade
-Hugues Bruant
-Hynek Schlawack
-iamsrp-deshaw
-Ian Bicking
-Ian Cordasco
-Ian Lee
-Ian Stapleton Cordasco
-Ian Wienand
-Igor Kuzmitshov
-Igor Sobreira
-Ikko Ashimine
-Ilan Schnell
-Illia Volochii
-Ilya Abdolmanafi
-Ilya Baryshev
-Inada Naoki
-Ionel Cristian Mărieș
-Ionel Maries Cristian
-Itamar Turner-Trauring
-iTrooz
-Ivan Pozdeev
-J. Nick Koston
-Jacob Kim
-Jacob Walls
-Jaime Sanz
-Jake Lishman
-jakirkham
-Jakub Kuczys
-Jakub Stasiak
-Jakub Vysoky
-Jakub Wilk
-James
-James Cleveland
-James Curtin
-James Firth
-James Gerity
-James Polley
-Jan Pokorný
-Jannis Leidel
-Jarek Potiuk
-jarondl
-Jason Curtis
-Jason R. Coombs
-JasonMo
-JasonMo1
-Jay Graves
-Jean Abou Samra
-Jean-Christophe Fillion-Robin
-Jeff Barber
-Jeff Dairiki
-Jeff Widman
-Jelmer Vernooĳ
-jenix21
-Jeremy Fleischman
-Jeremy Stanley
-Jeremy Zafran
-Jesse Rittner
-Jiashuo Li
-Jim Fisher
-Jim Garrison
-Jinzhe Zeng
-Jiun Bae
-Jivan Amara
-Joa
-Joe Bylund
-Joe Michelini
-Johannes Altmanninger
-John Paton
-John Sirois
-John T. Wodder II
-John-Scott Atlakson
-johnthagen
-Jon Banafato
-Jon Dufresne
-Jon Parise
-Jonas Nockert
-Jonathan Herbert
-Joonatan Partanen
-Joost Molenaar
-Jorge Niedbalski
-Joseph Bylund
-Joseph Long
-Josh Bronson
-Josh Cannon
-Josh Hansen
-Josh Schneier
-Joshua
-JoshuaPerdue
-Jost Migenda
-Juan Luis Cano Rodríguez
-Juanjo Bazán
-Judah Rand
-Julian Berman
-Julian Gethmann
-Julien Demoor
-Julien Stephan
-July Tikhonov
-Jussi Kukkonen
-Justin van Heek
-jwg4
-Jyrki Pulliainen
-Kai Chen
-Kai Mueller
-Kamal Bin Mustafa
-Karolina Surma
-kasium
-kaustav haldar
-Kaz Nishimura
-keanemind
-Keith Maxwell
-Kelsey Hightower
-Kenneth Belitzky
-Kenneth Reitz
-Kevin Burke
-Kevin Carter
-Kevin Frommelt
-Kevin R Patterson
-Kevin Turcios
-Kexuan Sun
-Kit Randel
-Klaas van Schelven
-KOLANICH
-konstin
-kpinc
-Krishan Bhasin
-Krishna Oza
-Kumar McMillan
-Kuntal Majumder
-Kurt McKee
-Kyle Persohn
-lakshmanaram
-Laszlo Kiss-Kollar
-Laurent Bristiel
-Laurent LAPORTE
-Laurie O
-Laurie Opperman
-layday
-Leon Sasson
-Lev Givon
-Lincoln de Sousa
-Lipis
-lorddavidiii
-Loren Carvalho
-Louis Liu
-Lucas Cimon
-Ludovic Gasc
-Luis Carlos
-Luis Medel
-Lukas Geiger
-Lukas Juhrich
-Luke Macken
-Luo Jiebin
-luojiebin
-luz.paz
-László Kiss Kollár
-M00nL1ght
-MajorTanya
-Malcolm Smith
-Marc Abramowitz
-Marc Tamlyn
-Marcus Smith
-Mariatta
-Mark Kohler
-Mark McLoughlin
-Mark Williams
-Markus Hametner
-Martey Dodoo
-Martin Fischer
-Martin Häcker
-Martin Pavlasek
-Masaki
-Masklinn
-Matej Stuchlik
-Mateusz Sokół
-Mathew Jennings
-Mathieu Bridon
-Mathieu Kniewallner
-Matt Bacchi
-Matt Good
-Matt Maker
-Matt Robenolt
-Matt Wozniski
-matthew
-Matthew Einhorn
-Matthew Feickert
-Matthew Gilliard
-Matthew Hughes
-Matthew Iversen
-Matthew Treinish
-Matthew Trumbell
-Matthew Willson
-Matthias Bussonnier
-mattip
-Maurits van Rees
-Max W Chase
-Maxim Kurnikov
-Maxime Rouyrre
-mayeut
-mbaluna
-Md Sujauddin Sekh
-mdebi
-Meet Vasita
-memoselyk
-meowmeowcat
-Michael
-Michael Aquilina
-Michael E. Karpeles
-Michael Klich
-Michael Mintz
-Michael Williamson
-michaelpacer
-Michał Górny
-Mickaël Schoentgen
-Miguel Araujo Perez
-Mihir Singh
-Mike
-Mike Hendricks
-Min RK
-MinRK
-Miro Hrončok
-Mohsen Fooladnezhad
-Monica Baluna
-montefra
-Monty Taylor
-morotti
-mrKazzila
-Muha Ajjan
-MUTHUSRIHEMADHARSHINI S A
-Nadav Wexler
-Nahuel Ambrosini
-Nate Coraor
-Nate Prewitt
-Nathan Houghton
-Nathaniel J. Smith
-Nehal J Wani
-Neil Botelho
-Nguyễn Gia Phong
-Nicholas Serra
-Nick Coghlan
-Nick Stenning
-Nick Timkovich
-Nicolas Bock
-Nicole Harris
-Nikhil Benesch
-Nikhil Ladha
-Nikita Chepanov
-Nikolay Korolev
-Nipunn Koorapati
-Nitesh Sharma
-Niyas Sait
-Noah
-Noah Gorny
-Nok Lam Chan
-Norbert Manthey
-Nothing-991
-Nowell Strite
-NtaleGrey
-nucccc
-nvdv
-OBITORASU
-Ofek Lev
-ofrinevo
-Oleg Burnaev
-Oliver Freund
-Oliver Jeeves
-Oliver Mannion
-Oliver Tonnhofer
-Olivier Girardot
-Olivier Grisel
-Ollie Rutherfurd
-Omar Abdalgwad
-OMOTO Kenji
-Omry Yadan
-onlinejudge95
-Oren Held
-Oscar Benjamin
-oxygen dioxide
-Oz N Tiram
-Pachwenko
-Paresh Joshi
-Patrick Dubroy
-Patrick Jenkins
-Patrick Lawson
-patricktokeeffe
-Patrik Kopkan
-Paul Ganssle
-Paul Kehrer
-Paul Moore
-Paul Nasrat
-Paul Oswald
-Paul van der Linden
-Paulus Schoutsen
-Pavel Safronov
-Pavithra Eswaramoorthy
-Pawel Jasinski
-Paweł Szramowski
-Pekka Klärck
-Peter Gessler
-Peter Lisák
-Peter Shen
-Peter Waller
-Petr Viktorin
-petr-tik
-Phaneendra Chiruvella
-Phil Elson
-Phil Freo
-Phil Pennock
-Phil Whelan
-Philip Jägenstedt
-Philip Molloy
-Philippe Ombredanne
-Pi Delport
-Pierre-Yves Rofes
-Pieter Degroote
-pip
-Prabakaran Kumaresshan
-Prabhjyotsing Surjit Singh Sodhi
-Prabhu Marappan
-Pradyun Gedam
-Prashant Sharma
-Pratik Mallya
-pre-commit-ci[bot]
-Preet Thakkar
-Preston Holmes
-Przemek Wrzos
-Pulkit Goyal
-q0w
-Qiangning Hong
-Qiming Xu
-qraqras
-Quentin Lee
-Quentin Pradet
-R. David Murray
-Rafael Caricio
-RAHUL KUMAR
-rahulkotargasthi
-Ralf Schmitt
-Ran Benita
-Randy Döring
-Razzi Abuissa
-rdb
-Reece Dunham
-Remi Rampin
-Rene Dudfield
-Riccardo Magliocchetti
-Riccardo Schirone
-Richard Jones
-Richard Si
-Ricky Ng-Adam
-Rishi
-rmorotti
-RobberPhex
-Robert Collins
-Robert McGibbon
-Robert Pollak
-Robert T. McGibbon
-robin elisha robinson
-Rodney, Tiara
-Roey Berman
-Rohan Jain
-Roman Bogorodskiy
-Roman Donchenko
-Romuald Brunet
-ronaudinho
-Ronny Pfannschmidt
-Rory McCann
-Ross Brattain
-Roy Wellington Ⅳ
-RoyS
-Ruairidh MacLeod
-Russell Keith-Magee
-Ryan Shepherd
-Ryan Wooden
-ryneeverett
-Ryuma Asai
-S. Guliaev
-Sachi King
-Sai Sridhar Tarra
-Salvatore Rinchiera
-sandeepkiran-js
-Sander Van Balen
-Savio Jomton
-schlamar
-Scott Kitterman
-Sean
-seanj
-Sebastian Höffner
-Sebastian Jordan
-Sebastian Schaetz
-Segev Finer
-SeongSoo Cho
-Sepehr Rasouli
-sepehrrasooli
-Sergey Vasilyev
-Seth Michael Larson
-Seth Woodworth
-Shahar Epstein
-Shantanu
-shenxianpeng
-shireenrao
-Shivam Shrey
-Shivansh-007
-Shixian Sheng
-Shlomi Fish
-Shovan Maity
-Shubham Nagure
-Simeon Visser
-Simon Cross
-Simon Pichugin
-sinoroc
-sinscary
-snook92
-socketubs
-Sorin Sbarnea
-Srinivas Nyayapati
-Srishti Hegde
-Stavros Korokithakis
-Stefan Scherfke
-Stefano Rivera
-Stephan Erb
-Stephane Chazelas
-Stephen Payne
-Stephen Rosen
-stepshal
-Steve (Gadget) Barnes
-Steve Barnes
-Steve Dower
-Steve Kowalik
-Steven Myint
-Steven Silvester
-stonebig
-studioj
-Stéphane Bidoul
-Stéphane Bidoul (ACSONE)
-Stéphane Klein
-Sumana Harihareswara
-Surbhi Sharma
-Sviatoslav Sydorenko
-Sviatoslav Sydorenko (Святослав Сидоренко)
-Swat009
-Sylvain
-S​age Abdullah
-Takayuki SHIMIZUKAWA
-Taneli Hukkinen
-tbeswick
-Terrance
-Thiago
-Thijs Triemstra
-Thomas Fenzl
-Thomas Grainger
-Thomas Guettler
-Thomas Johansson
-Thomas Kluyver
-Thomas Smith
-Thomas VINCENT
-Tim D. Smith
-Tim Gates
-Tim Harder
-Tim Heap
-tim smith
-tinruufu
-Tobias Hermann
-Tom Forbes
-Tom Freudenheim
-Tom V
-Tomas Hrnciar
-Tomas Orsava
-Tomer Chachamu
-Tommi Enenkel | AnB
-Tomáš Hrnčiar
-Tony Beswick
-Tony Narlock
-Tony Zhaocheng Tan
-TonyBeswick
-toonarmycaptain
-Toshio Kuratomi
-toxinu
-Travis Swicegood
-Tushar Sadhwani
-Tzu-ping Chung
-Valentin Haenel
-Victor Stinner
-victorvpaulo
-Vikram - Google
-Viktor Szépe
-Ville Skyttä
-Vinay Sajip
-Vincent Fazio
-Vincent Philippon
-Vinicyus Macedo
-Vipul Kumar
-Vitaly Babiy
-Vladimir Fokow
-Vladimir Rutsky
-W. Trevor King
-Weida Hong
-Wil Tan
-Wilfred Hughes
-William Edwards
-William ML Leslie
-William T Olson
-William Woodruff
-Wilson Mo
-wim glenn
-Winson Luk
-Wolfgang Maier
-Wu Zhenyu
-XAMES3
-Xavier Fernandez
-Xianpeng Shen
-xoviat
-xtreak
-YAMAMOTO Takashi
-Yash
-Yashraj
-Yen Chi Hsuan
-Yeray Diaz Diaz
-Youngkwang Yang
-Yoval P
-Yu Jian
-Yuan Jing Vincent Yan
-Yuki Kobayashi
-Yusuke Hayashi
-Zachary Ware
-zackzack38
-Zearin
-Zhiping Deng
-ziebam
-Zvezdan Petkovic
-Łukasz Langa
-Роман Донченко
-Семён Марьясин
-
-================================================================================
-
-[L-4ec59d544f12] LICENSE_1md
-SHA256: 4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d
-Components: httpx
-Captured from: httpx-0.28.1/LICENSE_1md
---------------------------------------------------------------------------------
-Copyright © 2019, [Encode OSS Ltd](https://www.encode.io/).
-All rights reserved.
-
-Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
-
-* Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
-
-* Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
-
-* Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-================================================================================
-
-[L-50e6751797c5] LICENSE_1.txt
+[L-50e6751797c5] LICENSE
 SHA256: 50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a
 Components: google-auth, google-genai, sniffio, tenacity
-Captured from: google-auth-2.62.0/LICENSE_1.txt
+Captured from: google-auth-2.63.3/LICENSE
 --------------------------------------------------------------------------------
 Apache License
                            Version 2.0, January 2004
@@ -3962,10 +2996,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-5361ac9dc58f] LICENSE_1.txt
+[L-5361ac9dc58f] LICENSE
 SHA256: 5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0
 Components: anyio
-Captured from: anyio-4.15.1/LICENSE_1.txt
+Captured from: anyio-4.16.0/LICENSE
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -3990,10 +3024,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 
-[L-5a57cb4db85e] LICENSE_12.txt
+[L-5a57cb4db85e] LICENSE_2.txt
 SHA256: 5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d
 Components: setuptools
-Captured from: setuptools-84.2.1/LICENSE_12.txt
+Captured from: setuptools-84.2.1/LICENSE_2.txt
 --------------------------------------------------------------------------------
 MIT License
 
@@ -4016,10 +3050,10 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 
-[L-5be5ebd3dece] LICENSE_1.txt
+[L-5be5ebd3dece] LICENSE
 SHA256: 5be5ebd3dece39db29ac8d217fa9c4007da6afd676779a0b815bc9ffcdd2818d
 Components: pycparser
-Captured from: pycparser-3.12/LICENSE_1.txt
+Captured from: pycparser-3.12/LICENSE
 --------------------------------------------------------------------------------
 pycparser -- A C parser in Python
 
@@ -4184,10 +3218,10 @@ THE SOFTWARE.
 
 ================================================================================
 
-[L-602c4c7482de] LICENSE_1BSD
+[L-602c4c7482de] LICENSE.BSD
 SHA256: 602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb
 Components: cryptography
-Captured from: cryptography-50.0.2/LICENSE_1BSD
+Captured from: cryptography-51.0.0/LICENSE.BSD
 --------------------------------------------------------------------------------
 Copyright (c) Individual contributors.
 All rights reserved.
@@ -4219,38 +3253,10 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-634300a669d4] LICENSE_3txt
-SHA256: 634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104
-Components: pip
-Captured from: pip-26.2.2/LICENSE_3txt
---------------------------------------------------------------------------------
-Copyright (c) 2008-present The pip developers (see AUTHORS.txt file)
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-"Software"), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
-LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
-WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-================================================================================
-
-[L-652c878488d1] LICENSE_1.txt
+[L-652c878488d1] LICENSE
 SHA256: 652c878488d1456361e08c3f8607fd7ba59892a14103d15cce4ff93c85b5cc8b
 Components: sniffio
-Captured from: sniffio-1.3.1/LICENSE_1.txt
+Captured from: sniffio-1.3.1/LICENSE
 --------------------------------------------------------------------------------
 This software is made available under the terms of *either* of the
 licenses found in LICENSE.APACHE2 or LICENSE.MIT. Contributions to are
@@ -4258,10 +3264,10 @@ made under the terms of *both* these licenses.
 
 ================================================================================
 
-[L-6557adc4bc1d] LICENSE_10.txt
+[L-6557adc4bc1d] LICENSE_8.txt
 SHA256: 6557adc4bc1d59232e27567a185dd70cf2ecca3154018b0be61ea29cf9e814e2
 Components: setuptools
-Captured from: setuptools-84.2.1/LICENSE_10.txt
+Captured from: setuptools-84.2.1/LICENSE_8.txt
 --------------------------------------------------------------------------------
 GNU LESSER GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
@@ -4489,10 +3495,10 @@ EFFET JURIDIQUE. Le présent contrat décrit certains droits juridiques. Vous po
 
 ================================================================================
 
-[L-6d0d41bfe170] LICENSE_1.txt
+[L-6d0d41bfe170] LICENSE
 SHA256: 6d0d41bfe170ac6c7dc248c9a63e254d0fb45a60d50a8257d0af92c6e249b887
 Components: charset-normalizer
-Captured from: charset-normalizer-3.5.2/LICENSE_1.txt
+Captured from: charset-normalizer-3.5.3/LICENSE
 --------------------------------------------------------------------------------
 MIT License
 
@@ -5668,10 +4674,10 @@ THE SOFTWARE.
 
 ================================================================================
 
-[L-792c48c5a849] LICENSE_1markdown-it
+[L-792c48c5a849] LICENSE.markdown-it
 SHA256: 792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473
 Components: markdown-it-py
-Captured from: markdown-it-py-4.2.0/LICENSE_1markdown-it
+Captured from: markdown-it-py-4.3.0/LICENSE.markdown-it
 --------------------------------------------------------------------------------
 Copyright (c) 2014 Vitaly Puzrin, Alex Kocharin.
 
@@ -5698,10 +4704,10 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 
-[L-7c605df6e286] LICENSE_1.txt
+[L-7c605df6e286] LICENSE
 SHA256: 7c605df6e28667a9603118e98274f64a49ce3eed0d26fccce9534a345e0ef955
 Components: mdurl
-Captured from: mdurl-0.1.2/LICENSE_1.txt
+Captured from: mdurl-0.1.2/LICENSE
 --------------------------------------------------------------------------------
 Copyright (c) 2015 Vitaly Puzrin, Alex Kocharin.
 Copyright (c) 2021 Taneli Hukkinen
@@ -5752,10 +4758,10 @@ IN THE SOFTWARE.
 
 ================================================================================
 
-[L-7c7134b9f7b9] LICENSE_1.txt
+[L-7c7134b9f7b9] LICENSE
 SHA256: 7c7134b9f7b978c03fca875517cf398db91f19bbb8109b6685e742aa3f57468e
 Components: jiter
-Captured from: jiter-0.18.0/LICENSE_1.txt
+Captured from: jiter-0.19.0/LICENSE
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -5781,10 +4787,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-7e7d6dbaf7fe] LICENSE_1md
+[L-7e7d6dbaf7fe] LICENSE.md
 SHA256: 7e7d6dbaf7fe160d39fd6e84fd02c33cab96bcbea34d36998d545bceb4a19c30
 Components: httpx2
-Captured from: httpx2-2.16.0/LICENSE_1md
+Captured from: httpx2-2.17.1/LICENSE.md
 --------------------------------------------------------------------------------
 Copyright © 2026 to present Pydantic Services Inc. and individual contributors.
 Copyright © 2019, [Encode OSS Ltd](https://www.encode.io/).
@@ -5802,10 +4808,10 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 ================================================================================
 
-[L-804b59b25f2c] LICENSE_1.txt
+[L-804b59b25f2c] LICENSE
 SHA256: 804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3
 Components: typing-inspection
-Captured from: typing-inspection-0.4.4/LICENSE_1.txt
+Captured from: typing-inspection-0.4.5/LICENSE
 --------------------------------------------------------------------------------
 MIT License
 
@@ -5831,302 +4837,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-808e10c8a6ab] LICENSE.txt
-SHA256: 808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d
-Components: pip
-Captured from: pip-26.2.2/LICENSE.txt
---------------------------------------------------------------------------------
-A. HISTORY OF THE SOFTWARE
-==========================
-
-Python was created in the early 1990s by Guido van Rossum at Stichting
-Mathematisch Centrum (CWI, see http://www.cwi.nl) in the Netherlands
-as a successor of a language called ABC.  Guido remains Python's
-principal author, although it includes many contributions from others.
-
-In 1995, Guido continued his work on Python at the Corporation for
-National Research Initiatives (CNRI, see http://www.cnri.reston.va.us)
-in Reston, Virginia where he released several versions of the
-software.
-
-In May 2000, Guido and the Python core development team moved to
-BeOpen.com to form the BeOpen PythonLabs team.  In October of the same
-year, the PythonLabs team moved to Digital Creations (now Zope
-Corporation, see http://www.zope.com).  In 2001, the Python Software
-Foundation (PSF, see http://www.python.org/psf/) was formed, a
-non-profit organization created specifically to own Python-related
-Intellectual Property.  Zope Corporation is a sponsoring member of
-the PSF.
-
-All Python releases are Open Source (see http://www.opensource.org for
-the Open Source Definition).  Historically, most, but not all, Python
-releases have also been GPL-compatible; the table below summarizes
-the various releases.
-
-    Release         Derived     Year        Owner       GPL-
-                    from                                compatible? (1)
-
-    0.9.0 thru 1.2              1991-1995   CWI         yes
-    1.3 thru 1.5.2  1.2         1995-1999   CNRI        yes
-    1.6             1.5.2       2000        CNRI        no
-    2.0             1.6         2000        BeOpen.com  no
-    1.6.1           1.6         2001        CNRI        yes (2)
-    2.1             2.0+1.6.1   2001        PSF         no
-    2.0.1           2.0+1.6.1   2001        PSF         yes
-    2.1.1           2.1+2.0.1   2001        PSF         yes
-    2.2             2.1.1       2001        PSF         yes
-    2.1.2           2.1.1       2002        PSF         yes
-    2.1.3           2.1.2       2002        PSF         yes
-    2.2.1           2.2         2002        PSF         yes
-    2.2.2           2.2.1       2002        PSF         yes
-    2.2.3           2.2.2       2003        PSF         yes
-    2.3             2.2.2       2002-2003   PSF         yes
-    2.3.1           2.3         2002-2003   PSF         yes
-    2.3.2           2.3.1       2002-2003   PSF         yes
-    2.3.3           2.3.2       2002-2003   PSF         yes
-    2.3.4           2.3.3       2004        PSF         yes
-    2.3.5           2.3.4       2005        PSF         yes
-    2.4             2.3         2004        PSF         yes
-    2.4.1           2.4         2005        PSF         yes
-    2.4.2           2.4.1       2005        PSF         yes
-    2.4.3           2.4.2       2006        PSF         yes
-    2.4.4           2.4.3       2006        PSF         yes
-    2.5             2.4         2006        PSF         yes
-    2.5.1           2.5         2007        PSF         yes
-    2.5.2           2.5.1       2008        PSF         yes
-    2.5.3           2.5.2       2008        PSF         yes
-    2.6             2.5         2008        PSF         yes
-    2.6.1           2.6         2008        PSF         yes
-    2.6.2           2.6.1       2009        PSF         yes
-    2.6.3           2.6.2       2009        PSF         yes
-    2.6.4           2.6.3       2009        PSF         yes
-    2.6.5           2.6.4       2010        PSF         yes
-    3.0             2.6         2008        PSF         yes
-    3.0.1           3.0         2009        PSF         yes
-    3.1             3.0.1       2009        PSF         yes
-    3.1.1           3.1         2009        PSF         yes
-    3.1.2           3.1         2010        PSF         yes
-    3.2             3.1         2010        PSF         yes
-
-Footnotes:
-
-(1) GPL-compatible doesn't mean that we're distributing Python under
-    the GPL.  All Python licenses, unlike the GPL, let you distribute
-    a modified version without making your changes open source.  The
-    GPL-compatible licenses make it possible to combine Python with
-    other software that is released under the GPL; the others don't.
-
-(2) According to Richard Stallman, 1.6.1 is not GPL-compatible,
-    because its license has a choice of law clause.  According to
-    CNRI, however, Stallman's lawyer has told CNRI's lawyer that 1.6.1
-    is "not incompatible" with the GPL.
-
-Thanks to the many outside volunteers who have worked under Guido's
-direction to make these releases possible.
-
-
-B. TERMS AND CONDITIONS FOR ACCESSING OR OTHERWISE USING PYTHON
-===============================================================
-
-PYTHON SOFTWARE FOUNDATION LICENSE VERSION 2
---------------------------------------------
-
-1. This LICENSE AGREEMENT is between the Python Software Foundation
-("PSF"), and the Individual or Organization ("Licensee") accessing and
-otherwise using this software ("Python") in source or binary form and
-its associated documentation.
-
-2. Subject to the terms and conditions of this License Agreement, PSF hereby
-grants Licensee a nonexclusive, royalty-free, world-wide license to reproduce,
-analyze, test, perform and/or display publicly, prepare derivative works,
-distribute, and otherwise use Python alone or in any derivative version,
-provided, however, that PSF's License Agreement and PSF's notice of copyright,
-i.e., "Copyright (c) 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010
-Python Software Foundation; All Rights Reserved" are retained in Python alone or
-in any derivative version prepared by Licensee.
-
-3. In the event Licensee prepares a derivative work that is based on
-or incorporates Python or any part thereof, and wants to make
-the derivative work available to others as provided herein, then
-Licensee hereby agrees to include in any such work a brief summary of
-the changes made to Python.
-
-4. PSF is making Python available to Licensee on an "AS IS"
-basis.  PSF MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR
-IMPLIED.  BY WAY OF EXAMPLE, BUT NOT LIMITATION, PSF MAKES NO AND
-DISCLAIMS ANY REPRESENTATION OR WARRANTY OF MERCHANTABILITY OR FITNESS
-FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF PYTHON WILL NOT
-INFRINGE ANY THIRD PARTY RIGHTS.
-
-5. PSF SHALL NOT BE LIABLE TO LICENSEE OR ANY OTHER USERS OF PYTHON
-FOR ANY INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES OR LOSS AS
-A RESULT OF MODIFYING, DISTRIBUTING, OR OTHERWISE USING PYTHON,
-OR ANY DERIVATIVE THEREOF, EVEN IF ADVISED OF THE POSSIBILITY THEREOF.
-
-6. This License Agreement will automatically terminate upon a material
-breach of its terms and conditions.
-
-7. Nothing in this License Agreement shall be deemed to create any
-relationship of agency, partnership, or joint venture between PSF and
-Licensee.  This License Agreement does not grant permission to use PSF
-trademarks or trade name in a trademark sense to endorse or promote
-products or services of Licensee, or any third party.
-
-8. By copying, installing or otherwise using Python, Licensee
-agrees to be bound by the terms and conditions of this License
-Agreement.
-
-
-BEOPEN.COM LICENSE AGREEMENT FOR PYTHON 2.0
--------------------------------------------
-
-BEOPEN PYTHON OPEN SOURCE LICENSE AGREEMENT VERSION 1
-
-1. This LICENSE AGREEMENT is between BeOpen.com ("BeOpen"), having an
-office at 160 Saratoga Avenue, Santa Clara, CA 95051, and the
-Individual or Organization ("Licensee") accessing and otherwise using
-this software in source or binary form and its associated
-documentation ("the Software").
-
-2. Subject to the terms and conditions of this BeOpen Python License
-Agreement, BeOpen hereby grants Licensee a non-exclusive,
-royalty-free, world-wide license to reproduce, analyze, test, perform
-and/or display publicly, prepare derivative works, distribute, and
-otherwise use the Software alone or in any derivative version,
-provided, however, that the BeOpen Python License is retained in the
-Software, alone or in any derivative version prepared by Licensee.
-
-3. BeOpen is making the Software available to Licensee on an "AS IS"
-basis.  BEOPEN MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR
-IMPLIED.  BY WAY OF EXAMPLE, BUT NOT LIMITATION, BEOPEN MAKES NO AND
-DISCLAIMS ANY REPRESENTATION OR WARRANTY OF MERCHANTABILITY OR FITNESS
-FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF THE SOFTWARE WILL NOT
-INFRINGE ANY THIRD PARTY RIGHTS.
-
-4. BEOPEN SHALL NOT BE LIABLE TO LICENSEE OR ANY OTHER USERS OF THE
-SOFTWARE FOR ANY INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES OR LOSS
-AS A RESULT OF USING, MODIFYING OR DISTRIBUTING THE SOFTWARE, OR ANY
-DERIVATIVE THEREOF, EVEN IF ADVISED OF THE POSSIBILITY THEREOF.
-
-5. This License Agreement will automatically terminate upon a material
-breach of its terms and conditions.
-
-6. This License Agreement shall be governed by and interpreted in all
-respects by the law of the State of California, excluding conflict of
-law provisions.  Nothing in this License Agreement shall be deemed to
-create any relationship of agency, partnership, or joint venture
-between BeOpen and Licensee.  This License Agreement does not grant
-permission to use BeOpen trademarks or trade names in a trademark
-sense to endorse or promote products or services of Licensee, or any
-third party.  As an exception, the "BeOpen Python" logos available at
-http://www.pythonlabs.com/logos.html may be used according to the
-permissions granted on that web page.
-
-7. By copying, installing or otherwise using the software, Licensee
-agrees to be bound by the terms and conditions of this License
-Agreement.
-
-
-CNRI LICENSE AGREEMENT FOR PYTHON 1.6.1
----------------------------------------
-
-1. This LICENSE AGREEMENT is between the Corporation for National
-Research Initiatives, having an office at 1895 Preston White Drive,
-Reston, VA 20191 ("CNRI"), and the Individual or Organization
-("Licensee") accessing and otherwise using Python 1.6.1 software in
-source or binary form and its associated documentation.
-
-2. Subject to the terms and conditions of this License Agreement, CNRI
-hereby grants Licensee a nonexclusive, royalty-free, world-wide
-license to reproduce, analyze, test, perform and/or display publicly,
-prepare derivative works, distribute, and otherwise use Python 1.6.1
-alone or in any derivative version, provided, however, that CNRI's
-License Agreement and CNRI's notice of copyright, i.e., "Copyright (c)
-1995-2001 Corporation for National Research Initiatives; All Rights
-Reserved" are retained in Python 1.6.1 alone or in any derivative
-version prepared by Licensee.  Alternately, in lieu of CNRI's License
-Agreement, Licensee may substitute the following text (omitting the
-quotes): "Python 1.6.1 is made available subject to the terms and
-conditions in CNRI's License Agreement.  This Agreement together with
-Python 1.6.1 may be located on the Internet using the following
-unique, persistent identifier (known as a handle): 1895.22/1013.  This
-Agreement may also be obtained from a proxy server on the Internet
-using the following URL: http://hdl.handle.net/1895.22/1013".
-
-3. In the event Licensee prepares a derivative work that is based on
-or incorporates Python 1.6.1 or any part thereof, and wants to make
-the derivative work available to others as provided herein, then
-Licensee hereby agrees to include in any such work a brief summary of
-the changes made to Python 1.6.1.
-
-4. CNRI is making Python 1.6.1 available to Licensee on an "AS IS"
-basis.  CNRI MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR
-IMPLIED.  BY WAY OF EXAMPLE, BUT NOT LIMITATION, CNRI MAKES NO AND
-DISCLAIMS ANY REPRESENTATION OR WARRANTY OF MERCHANTABILITY OR FITNESS
-FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF PYTHON 1.6.1 WILL NOT
-INFRINGE ANY THIRD PARTY RIGHTS.
-
-5. CNRI SHALL NOT BE LIABLE TO LICENSEE OR ANY OTHER USERS OF PYTHON
-1.6.1 FOR ANY INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES OR LOSS AS
-A RESULT OF MODIFYING, DISTRIBUTING, OR OTHERWISE USING PYTHON 1.6.1,
-OR ANY DERIVATIVE THEREOF, EVEN IF ADVISED OF THE POSSIBILITY THEREOF.
-
-6. This License Agreement will automatically terminate upon a material
-breach of its terms and conditions.
-
-7. This License Agreement shall be governed by the federal
-intellectual property law of the United States, including without
-limitation the federal copyright law, and, to the extent such
-U.S. federal law does not apply, by the law of the Commonwealth of
-Virginia, excluding Virginia's conflict of law provisions.
-Notwithstanding the foregoing, with regard to derivative works based
-on Python 1.6.1 that incorporate non-separable material that was
-previously distributed under the GNU General Public License (GPL), the
-law of the Commonwealth of Virginia shall govern this License
-Agreement only as to issues arising under or with respect to
-Paragraphs 4, 5, and 7 of this License Agreement.  Nothing in this
-License Agreement shall be deemed to create any relationship of
-agency, partnership, or joint venture between CNRI and Licensee.  This
-License Agreement does not grant permission to use CNRI trademarks or
-trade name in a trademark sense to endorse or promote products or
-services of Licensee, or any third party.
-
-8. By clicking on the "ACCEPT" button where indicated, or by copying,
-installing or otherwise using Python 1.6.1, Licensee agrees to be
-bound by the terms and conditions of this License Agreement.
-
-        ACCEPT
-
-
-CWI LICENSE AGREEMENT FOR PYTHON 0.9.0 THROUGH 1.2
---------------------------------------------------
-
-Copyright (c) 1991 - 1995, Stichting Mathematisch Centrum Amsterdam,
-The Netherlands.  All rights reserved.
-
-Permission to use, copy, modify, and distribute this software and its
-documentation for any purpose and without fee is hereby granted,
-provided that the above copyright notice appear in all copies and that
-both that copyright notice and this permission notice appear in
-supporting documentation, and that the name of Stichting Mathematisch
-Centrum or CWI not be used in advertising or publicity pertaining to
-distribution of the software without specific, written prior
-permission.
-
-STICHTING MATHEMATISCH CENTRUM DISCLAIMS ALL WARRANTIES WITH REGARD TO
-THIS SOFTWARE, INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
-FITNESS, IN NO EVENT SHALL STICHTING MATHEMATISCH CENTRUM BE LIABLE
-FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT
-OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-
-================================================================================
-
-[L-81932e77fef4] LICENSE_5.txt
+[L-81932e77fef4] LICENSE
 SHA256: 81932e77fef4cec306da54caf7d4d221dfd0f6fb6da214c712e36cb95ac47906
-Components: pip, requests
-Captured from: pip-26.2.2/LICENSE_5.txt
+Components: requests
+Captured from: requests-2.34.2/LICENSE
 --------------------------------------------------------------------------------
 Apache License
                            Version 2.0, January 2004
@@ -6305,10 +5019,10 @@ Apache License
 
 ================================================================================
 
-[L-86da0f01aeae] LICENSE_10.txt
+[L-86da0f01aeae] LICENSE_7.txt
 SHA256: 86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741
-Components: pip, setuptools
-Captured from: pip-26.2.2/LICENSE_10.txt
+Components: setuptools
+Captured from: setuptools-84.2.1/LICENSE_7.txt
 --------------------------------------------------------------------------------
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to
@@ -6327,27 +5041,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
 IN THE SOFTWARE.
-
-================================================================================
-
-[L-86eeee87be2a] LICENSE_2txt
-SHA256: 86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b
-Components: pip
-Captured from: pip-26.2.2/LICENSE_2txt
---------------------------------------------------------------------------------
-Copyright 2012-2021  Eric Larson
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
 
 ================================================================================
 
@@ -6432,10 +5125,10 @@ THE SOFTWARE.
 
 ================================================================================
 
-[L-8d3928f9dc44] LICENSE_1.txt
+[L-8d3928f9dc44] LICENSE
 SHA256: 8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4
 Components: PyYAML
-Captured from: pyyaml-6.0.3/LICENSE_1.txt
+Captured from: pyyaml-6.0.4/LICENSE
 --------------------------------------------------------------------------------
 Copyright (c) 2017-2021 Ingy döt Net
 Copyright (c) 2006-2016 Kirill Simonov
@@ -6491,10 +5184,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-9755a1851966] LICENSE_15.txt
+[L-9755a1851966] LICENSE_1.txt
 SHA256: 9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683
 Components: setuptools
-Captured from: setuptools-84.2.1/LICENSE_15.txt
+Captured from: setuptools-84.2.1/LICENSE_1.txt
 --------------------------------------------------------------------------------
 MIT License
 
@@ -6514,27 +5207,6 @@ LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE A
 EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
 USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-================================================================================
-
-[L-9e9824923444] COPYING
-SHA256: 9e98249234446e96ab6cd2ac59cbb2f7bfcb15a8e21a00548e1e14da939b6927
-Components: pip
-Captured from: pip-26.2.2/COPYING
---------------------------------------------------------------------------------
-Copyright (C) 2008-2011 INADA Naoki <songofacandy@gmail.com>
-
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
 
 ================================================================================
 
@@ -6567,10 +5239,10 @@ THE SOFTWARE.
 
 ================================================================================
 
-[L-a8ad31b1c3f4] LICENSE_1.txt
+[L-a8ad31b1c3f4] LICENSE
 SHA256: a8ad31b1c3f40dca5a84119351b8fa8ddc868edd77fad8a8ebf6d8f2d16fa4ae
-Components: distro, pip
-Captured from: distro-1.9.0/LICENSE_1.txt
+Components: distro
+Captured from: distro-1.9.0/LICENSE
 --------------------------------------------------------------------------------
 Apache License
                            Version 2.0, January 2004
@@ -6776,10 +5448,10 @@ Apache License
 
 ================================================================================
 
-[L-a9d66f1d526d] LICENSE_4.txt
+[L-a9d66f1d526d] LICENSE
 SHA256: a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17
-Components: pip, Pygments
-Captured from: pip-26.2.2/LICENSE_4.txt
+Components: Pygments
+Captured from: pygments-2.21.0/LICENSE
 --------------------------------------------------------------------------------
 Copyright (c) 2006-2022 by the respective authors (see AUTHORS file).
 All rights reserved.
@@ -6809,10 +5481,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-a9e186f3ca16] LICENSE_1.txt
+[L-a9e186f3ca16] LICENSE
 SHA256: a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3
 Components: pydantic
-Captured from: pydantic-2.14.1/LICENSE_1.txt
+Captured from: pydantic-2.14.4/LICENSE
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -6956,10 +5628,10 @@ THE SOFTWARE.
 
 ================================================================================
 
-[L-b70e7e9b742f] LICENSE_1BSD
+[L-b70e7e9b742f] LICENSE.BSD
 SHA256: b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5
-Components: packaging, pip, setuptools
-Captured from: packaging-26.3/LICENSE_1BSD
+Components: packaging, setuptools
+Captured from: packaging-26.4/LICENSE.BSD
 --------------------------------------------------------------------------------
 Copyright (c) Donald Stufft and individual contributors.
 All rights reserved.
@@ -6987,10 +5659,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-b80816b0d530] LICENSE_1.txt
+[L-b80816b0d530] LICENSE_6.txt
 SHA256: b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe
-Components: pip, setuptools
-Captured from: pip-26.2.2/LICENSE_1.txt
+Components: setuptools
+Captured from: setuptools-84.2.1/LICENSE_6.txt
 --------------------------------------------------------------------------------
 MIT License
 
@@ -7045,10 +5717,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-bb28c48e3e07] LICENSE_1APACHE
+[L-bb28c48e3e07] LICENSE.APACHE
 SHA256: bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec
-Components: packaging, pip, setuptools
-Captured from: packaging-26.3/LICENSE_1APACHE
+Components: packaging, setuptools
+Captured from: packaging-26.4/LICENSE.APACHE
 --------------------------------------------------------------------------------
 Apache License
                            Version 2.0, January 2004
@@ -7370,10 +6042,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ================================================================================
 
-[L-c4df125c807b] LICENSE_1md
+[L-c4df125c807b] LICENSE.md
 SHA256: c4df125c807b0613501e943a5c92496dd11d2c16604ce396097a8dde396304d9
 Components: httpcore2
-Captured from: httpcore2-2.16.0/LICENSE_1md
+Captured from: httpcore2-2.17.1/LICENSE.md
 --------------------------------------------------------------------------------
 Copyright © 2026 to present Pydantic Services Inc. and individual contributors.
 Copyright © 2020, [Encode OSS Ltd](https://www.encode.io/).
@@ -8831,10 +7503,10 @@ You are solely responsible for determining the appropriateness of using and dist
 
 ================================================================================
 
-[L-cac35c02686e] LICENSE_1txt
+[L-cac35c02686e] LICENSE.txt
 SHA256: cac35c02686e5d04a5a7140bfb3b36e73aed496656e891102e428886d7930318
 Components: colorama
-Captured from: colorama-0.4.6/LICENSE_1txt
+Captured from: colorama-0.4.6/LICENSE.txt
 --------------------------------------------------------------------------------
 Copyright (c) 2010 Jonathan Hartley
 All rights reserved.
@@ -8866,10 +7538,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 
-[L-cad1ef5bd340] LICENSE_1.txt
+[L-cad1ef5bd340] LICENSE
 SHA256: cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48
-Components: packaging, pip, setuptools
-Captured from: packaging-26.3/LICENSE_1.txt
+Components: packaging, setuptools
+Captured from: packaging-26.4/LICENSE
 --------------------------------------------------------------------------------
 This software is made available under the terms of *either* of the licenses
 found in LICENSE.APACHE or LICENSE.BSD. Contributions to this software is made
@@ -8880,7 +7552,7 @@ under the terms of *both* these licenses.
 [L-cfc21f5e8bd6] LICENSE.TXT
 SHA256: cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310
 Components: Microsoft.NETCore.App.Runtime.win-x64, runtime.native.System.Data.SqlClient.sni, System.Drawing.Common, System.ServiceModel.Http, System.ServiceModel.NetFramingBase, System.ServiceModel.NetTcp, System.ServiceModel.Primitives, System.Web.Services.Description
-Captured from: nuget/Microsoft.NETCore.App.Runtime.win-x64/10.0.14/LICENSE.TXT
+Captured from: nuget/Microsoft.NETCore.App.Runtime.win-x64/10.0.15/LICENSE.TXT
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 
@@ -8970,8 +7642,8 @@ THE SOFTWARE.
 
 [L-deed7c17a431] LICENSE
 SHA256: deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15
-Components: pip, rich
-Captured from: pip-26.2.2/LICENSE
+Components: rich
+Captured from: rich-15.0.0/LICENSE
 --------------------------------------------------------------------------------
 Copyright (c) 2020 Will McGugan
 
@@ -8995,10 +7667,10 @@ SOFTWARE.
 
 ================================================================================
 
-[L-e93716da6b9c] LICENSE_1.txt
+[L-e93716da6b9c] LICENSE
 SHA256: e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7
-Components: certifi, pip
-Captured from: certifi-2026.10.23/LICENSE_1.txt
+Components: certifi
+Captured from: certifi-2026.11.20/LICENSE
 --------------------------------------------------------------------------------
 This package contains a modified version of ca-bundle.crt:
 
@@ -9023,10 +7695,10 @@ one at http://mozilla.org/MPL/2.0/.
 
 ================================================================================
 
-[L-ea74b9158f45] AUTHORS_1.txt
+[L-ea74b9158f45] AUTHORS
 SHA256: ea74b9158f4587191549080d5713701859bf6f7b61ce491020338128131847f3
 Components: Pygments
-Captured from: pygments-2.21.0/AUTHORS_1.txt
+Captured from: pygments-2.21.0/AUTHORS
 --------------------------------------------------------------------------------
 Pygments is written and maintained by Georg Brandl <georg@python.org>.
 
@@ -12051,31 +10723,10 @@ mozzconf.h is distributed under the MPL 1.1/GPL 2.0/LGPL 2.1 tri-license.
 
 ================================================================================
 
-[L-f388fd38cad1] LICENSE_7.txt
-SHA256: f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d
-Components: pip
-Captured from: pip-26.2.2/LICENSE_7.txt
---------------------------------------------------------------------------------
-Copyright (c) 2018, Tzu-ping Chung <uranusjr@gmail.com>
-
-Permission to use, copy, modify, and distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
-OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-
-================================================================================
-
-[L-f5110972deda] NOTICE_1.txt
+[L-f5110972deda] NOTICE
 SHA256: f5110972dedad2b4e9d314518daf3b7d72d6e02e499acd802181de6f74571dcc
 Components: requests
-Captured from: requests-2.34.2/NOTICE_1.txt
+Captured from: requests-2.34.2/NOTICE
 --------------------------------------------------------------------------------
 Requests
 Copyright 2019 Kenneth Reitz
@@ -12867,10 +11518,10 @@ Captured from: audion-launcher-bundled/NOTICE-Audion-Launcher.md
 
 ================================================================================
 
-[L-fb3496291624] LICENSE_3.txt
+[L-fb3496291624] LICENSE_1.txt
 SHA256: fb34962916248c2e011077fb64b82d585814631bd291f2b78e37eccea9a9fe78
 Components: openai
-Captured from: openai-3.41.0/LICENSE_3.txt
+Captured from: openai-3.63.0/LICENSE_1.txt
 --------------------------------------------------------------------------------
 Apache License
                            Version 2.0, January 2004
@@ -13076,10 +11727,10 @@ Apache License
 
 ================================================================================
 
-[L-fcff87c3a47c] LICENCE_1.txt
+[L-fcff87c3a47c] LICENCE
 SHA256: fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de
 Components: tqdm
-Captured from: tqdm-4.70.1/LICENCE_1.txt
+Captured from: tqdm-4.70.1/LICENCE
 --------------------------------------------------------------------------------
 `tqdm` is a product of collaborative work.
 Unless otherwise stated, all authors (see commit logs) retain copyright
@@ -13133,45 +11784,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 
-[L-fdcb59154c74] LICENSE_1md
-SHA256: fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5
-Components: httpcore
-Captured from: httpcore-1.0.9/LICENSE_1md
---------------------------------------------------------------------------------
-Copyright © 2020, [Encode OSS Ltd](https://www.encode.io/).
-All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
-
-* Redistributions of source code must retain the above copyright notice, this
-  list of conditions and the following disclaimer.
-
-* Redistributions in binary form must reproduce the above copyright notice,
-  this list of conditions and the following disclaimer in the documentation
-  and/or other materials provided with the distribution.
-
-* Neither the name of the copyright holder nor the names of its
-  contributors may be used to endorse or promote products derived from
-  this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
-FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
-DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
-SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
-CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
-OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-================================================================================
-
-[L-fe1049884b1a] LICENSE_1.txt
+[L-fe1049884b1a] LICENSE
 SHA256: fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d
 Components: annotated-types
-Captured from: annotated-types-0.8.0/LICENSE_1.txt
+Captured from: annotated-types-0.8.0/LICENSE
 --------------------------------------------------------------------------------
 The MIT License (MIT)
 

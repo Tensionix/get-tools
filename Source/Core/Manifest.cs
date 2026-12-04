@@ -112,6 +112,7 @@ public sealed class Choice
     public string Id { get; set; } = "";
     public string Title { get; set; } = "";
     public string TitleRu { get; set; } = "";
+    public string Icon { get; set; } = "";
     public string About { get; set; } = "";
     public string AboutRu { get; set; } = "";
     public Dictionary<string, JsonElement> Values { get; set; } = new();

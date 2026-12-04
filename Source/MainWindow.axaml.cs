@@ -53,6 +53,8 @@ public partial class MainWindow : Window
             Width = _settings.Width;
             Height = _settings.Height;
         }
+        FitToScreen();
+        SizeChanged += (_, _) => UpdateRail();
         Classes.Set("vault", _settings.Look == "vault");
         App.SetFonts(_settings.UiFont, _settings.LogFont);
         App.SetSizes(_settings.UiShift, _settings.LogSize);
@@ -77,6 +79,7 @@ public partial class MainWindow : Window
 
         Wire();
         WireTerminal();
+        UpdateRail();
 #if DEBUG
         // A pass of a check (-Shot) is not for a person: the window stands off every screen, takes no
         // focus and has no button on the taskbar (the owner: "I cannot make out by your millisecond
@@ -100,7 +103,7 @@ public partial class MainWindow : Window
         {
             await StartUp();
 #if DEBUG
-            // AUDION_SHOT_HEIGHT: a pass may ask for a taller window - a long page in one picture. Off the screen it may be any height.
+            if (Program.ShotFolder.Length > 0 && double.TryParse(Environment.GetEnvironmentVariable("AUDION_SHOT_WIDTH"), out var wide) && wide > 800) Width = wide;
             if (Program.ShotFolder.Length > 0 && double.TryParse(Environment.GetEnvironmentVariable("AUDION_SHOT_HEIGHT"), out var tall) && tall > 400) Height = tall;
             if (Program.ShotFolder.Length > 0) await TakeShots(Program.ShotFolder);
 #endif
@@ -111,6 +114,7 @@ public partial class MainWindow : Window
 
     void Wire()
     {
+        RailToggle.Click += (_, _) => { _settings.CompactNavigation = !_settings.CompactNavigation; UpdateRail(); _settings.Save(); };
         LangRu.Click += (_, _) => SetLanguage("ru");
         LangEn.Click += (_, _) => SetLanguage("en");
         ThemeVault.Click += (_, _) => SetTheme("vault");
@@ -357,13 +361,10 @@ public partial class MainWindow : Window
         if (_told is null) return;
         foreach (var section in _told.Layout.Sections)
         {
-            var head = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 7, HorizontalAlignment = HorizontalAlignment.Center };
-            if (Icons.Glyph(section.Icon) is not null) head.Children.Add(Icons.Sign(section.Icon));
-            head.Children.Add(new TextBlock { Classes = { "sectionname" }, Text = Upper(section.Name) });
-            var face = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { head } };
-            // A line that does not fit - a larger font of SETTINGS, a narrow window - ends in an ellipsis, not at the rim.
-            if (section.Line.Length > 0) face.Children.Add(new TextBlock { Classes = { "hint" }, Text = section.Line, TextTrimming = TextTrimming.CharacterEllipsis });
-            var tab = new ToggleButton { Classes = { "switch", "section" }, Tag = section.Id, Content = face, HorizontalAlignment = HorizontalAlignment.Stretch, MinHeight = 46 };
+            var tab = new ToggleButton { Classes = { "switch" }, Tag = section.Id, HorizontalAlignment = HorizontalAlignment.Stretch, MinHeight = 32, Height = 32, Margin = new Thickness(0) };
+            var icon = section.Id switch { "winget" => "package", "windows" => "app-window", "media" => "play", "system" => "settings", "drivers" => "hard-drive", "hardware" => "cpu", _ => "layers" };
+            tab.Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Children = { Hairline.Icon(icon, tab), NavName(section.Name) } };
+            Avalonia.Automation.AutomationProperties.SetName(tab, section.Name);
             Avalonia.Automation.AutomationProperties.SetAutomationId(tab, "section_" + section.Id);
             ToolTip.SetTip(tab, section.Name + "\n" + section.Line);
             tab.Click += (_, _) => SelectSection(section);
@@ -380,28 +381,64 @@ public partial class MainWindow : Window
     void SelectSection(Section section)
     {
         _section = section;
+        if (section.Id == "winget") _ = ReadPackageInventory();
         foreach (var child in SectionRow.Children)
             if (child is ToggleButton tab) tab.IsChecked = (string?)tab.Tag == section.Id;
-        // The pages of the section: a band of switches as large as the sections over it, sharing
-        // the width of the left side equally - a sign and a name, no line under them. A name that
-        // does not fit an equal share takes its own width (Views\EvenRow.cs).
         PageRow.Children.Clear();
         foreach (var page in section.Pages)
         {
-            var face = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 7, HorizontalAlignment = HorizontalAlignment.Center };
-            if (Icons.Glyph(page.Icon) is not null) face.Children.Add(Icons.Sign(page.Icon));
-            face.Children.Add(new TextBlock { Classes = { "sectionname" }, Text = Upper(page.Name), TextTrimming = TextTrimming.CharacterEllipsis });
-            var tab = new ToggleButton { Classes = { "switch", "section" }, Tag = page.Id, Content = face, HorizontalAlignment = HorizontalAlignment.Stretch };
+            var tab = new ToggleButton { Classes = { "switch" }, Tag = page.Id, HorizontalAlignment = HorizontalAlignment.Stretch,
+                Height = 32, MinHeight = 32, Margin = new Thickness(0), Padding = new Thickness(5, 0) };
+            var icon = Icons.Brand(page.Icon) ?? (Icons.Glyph(page.Icon) is not null ? Icons.Sign(page.Icon) : Hairline.Icon("layers", tab));
+            var face = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 6 };
+            var name = NavName(page.Name);
+            Grid.SetColumn(name, 1);
+            face.Children.Add(icon);
+            face.Children.Add(name);
+            tab.Content = face;
+            Avalonia.Automation.AutomationProperties.SetName(tab, page.Name);
             Avalonia.Automation.AutomationProperties.SetAutomationId(tab, $"page_{section.Id}_{page.Id}");
             // A page that says what it is for says it here; the name alone would repeat the button.
-            if (page.Line.Length > 0) ToolTip.SetTip(tab, page.Name + "\n" + page.Line);
+            ToolTip.SetTip(tab, page.Line.Length > 0 ? page.Name + "\n" + page.Line : page.Name);
             tab.Click += (_, _) => SelectPage(page);
             PageRow.Children.Add(tab);
         }
-        // A section of one page has nothing to switch.
-        PageRow.IsVisible = section.Pages.Count > 1;
+        UpdateRail();
         var open = section.Pages.FirstOrDefault(page => _lastPage.TryGetValue(section.Id, out var last) && last == page.Id) ?? section.Pages.FirstOrDefault();
         if (open is not null) SelectPage(open);
+    }
+
+    static TextBlock NavName(string name) => new() { Text = Upper(name), Classes = { "sectionname" },
+        VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
+
+    void FitToScreen()
+    {
+        if (Screens.Primary is not { Scaling: > 0 } screen) return;
+        Width = Math.Min(Width, screen.WorkingArea.Width / screen.Scaling - 16);
+        Height = Math.Min(Height, screen.WorkingArea.Height / screen.Scaling - 42);
+        MinWidth = Math.Min(MinWidth, Width);
+        MinHeight = Math.Min(MinHeight, Height);
+    }
+
+    bool? _compactNav;
+
+    void UpdateRail()
+    {
+        var compact = _settings.CompactNavigation || Width < 1160;
+        foreach (var item in PageRow.Children.OfType<ToggleButton>())
+        {
+            if (item.Content is not Grid face) continue;
+            face.Children[1].IsVisible = !compact;
+            face.ColumnSpacing = compact ? 0 : 6;
+            item.HorizontalContentAlignment = compact ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
+        }
+        if (_compactNav == compact) return;
+        _compactNav = compact;
+        NavigationRail.Width = compact ? 52 : 158;
+        RailToggle.Content = Hairline.Icon(compact ? "chevron-right" : "chevron-left");
+        var hint = Lang.T(compact ? "Развернуть боковую панель" : "Свернуть боковую панель");
+        ToolTip.SetTip(RailToggle, hint);
+        Avalonia.Automation.AutomationProperties.SetName(RailToggle, hint);
     }
 
     // ------------------------------------------------------------ where the downloads go
@@ -655,7 +692,7 @@ public partial class MainWindow : Window
         {
             LeftZone.IsVisible = !_wide;
             zones.ColumnDefinitions[0].Width = _wide ? new GridLength(0) : GridLength.Star;
-            zones.ColumnDefinitions[2].Width = _wide ? GridLength.Star : new GridLength(560);
+            zones.ColumnDefinitions[2].Width = _wide ? GridLength.Star : new GridLength(360);
         }
         if (WideLogButton.Content is Avalonia.Controls.Shapes.Path sign) sign.Data = Icons.Glyph(_wide ? "minimize-2" : "maximize-2");
     }

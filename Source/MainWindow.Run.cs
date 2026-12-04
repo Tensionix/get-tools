@@ -93,7 +93,7 @@ public partial class MainWindow
     }
 
     /// <summary>A stand walks the window without showing it: what a press starts is started all the same.</summary>
-    bool _standing;
+    bool _standing = false;
 
     /// <summary>
     /// What stands between a press and a run: the gate of the operation, asked of the door, and
@@ -215,6 +215,7 @@ public partial class MainWindow
 
     void Begin(Node node, string target, string values, Dictionary<string, string> changed, string? name = null, string source = "", string? secret = null, bool command = false)
     {
+        _packageRunValues = !command && _page is not null ? _store.Of(_page) : null;
         _commandRun = command;
         _commandSaid = false;
         _commandOver = false;
@@ -371,6 +372,7 @@ public partial class MainWindow
 
     void OnFinished(int code, bool stopped)
     {
+        if (!_commandRun) TakePackageResults();
         _clock.Stop();
         _killTimer?.Stop();
         _againTimer?.Stop();
@@ -649,6 +651,11 @@ public partial class MainWindow
         var size = new Avalonia.PixelSize((int)(window.Bounds.Width * scale), (int)(window.Bounds.Height * scale));
         using var bitmap = new RenderTargetBitmap(size, new Avalonia.Vector(96 * scale, 96 * scale));
         bitmap.Render(window);
+        var frame = window.FrameSize ?? window.ClientSize;
+        File.AppendAllLines(Path.Combine(Path.GetDirectoryName(file)!, "window-bounds.tsv"), new[]
+        {
+            FormattableString.Invariant($"{Path.GetFileName(file)}\t{scale}\t{size.Width}\t{size.Height}\t{Math.Ceiling(frame.Width * scale)}\t{Math.Ceiling(frame.Height * scale)}")
+        });
         using var picture = File.Create(file);
         bitmap.Save(picture, new PngBitmapEncoderOptions());
     }

@@ -7,6 +7,10 @@
   "Лог: {0}": { "en": "Log: {0}" },
 
   "Язык окна: русский.": { "en": "The language of the window: Russian." },
+  "НАСТРОЙКИ": { "en": "SETTINGS" },
+  "О ПРОГРАММЕ": { "en": "ABOUT" },
+  "Развернуть боковую панель": { "en": "Expand the sidebar" },
+  "Свернуть боковую панель": { "en": "Collapse the sidebar" },
   "Язык окна: английский.": { "en": "The language of the window: English." },
   "Тема: Audion Code Dark (по умолчанию), Audion Vault Dark, Audion Dark или Audion Light.": { "en": "Theme: Audion Code Dark (the default), Audion Vault Dark, Audion Dark or Audion Light." },
   "Настройки окна: папка загрузок по умолчанию, цвета, шрифты и размеры.": { "en": "Settings of the window: the default downloads folder, colours, fonts and sizes." },
@@ -165,5 +169,8 @@
   "список не получен: {0}": { "en": "the list did not come: {0}" },
   "читаю список…": { "en": "reading the list…" },
 
+  "Установлено {0}. Доступно {1}.": { "en": "Installed {0}. Available {1}." },
+  "Установлено {0}.": { "en": "Installed {0}." },
+  "версия неизвестна": { "en": "version unknown" },
   "Русский": { "en": "Russian" }
 }

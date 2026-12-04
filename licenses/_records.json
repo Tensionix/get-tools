@@ -3,7 +3,7 @@
     "name": "annotated-types",
     "version": "0.8.0",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -14,9 +14,9 @@
   },
   {
     "name": "anyio",
-    "version": "4.15.1",
+    "version": "4.16.0",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -209,9 +209,9 @@
   },
   {
     "name": "certifi",
-    "version": "2026.10.23",
+    "version": "2026.11.20",
     "license": "MPL-2.0",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -224,7 +224,7 @@
     "name": "cffi",
     "version": "2.1.1",
     "license": "MIT-0",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -235,9 +235,9 @@
   },
   {
     "name": "charset-normalizer",
-    "version": "3.5.2",
+    "version": "3.5.3",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -250,7 +250,7 @@
     "name": "colorama",
     "version": "0.4.6",
     "license": "License :: OSI Approved :: BSD License",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -261,9 +261,9 @@
   },
   {
     "name": "cryptography",
-    "version": "50.0.2",
+    "version": "51.0.0",
     "license": "Apache-2.0 OR BSD-3-Clause",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -278,7 +278,7 @@
     "name": "distro",
     "version": "1.9.0",
     "license": "Apache License, Version 2.0",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -302,9 +302,9 @@
   },
   {
     "name": "google-auth",
-    "version": "2.62.0",
+    "version": "2.63.3",
     "license": "Apache 2.0",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -315,9 +315,9 @@
   },
   {
     "name": "google-genai",
-    "version": "2.33.0",
+    "version": "3.7.0",
     "license": "Apache-2.0",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -330,7 +330,7 @@
     "name": "h11",
     "version": "0.16.0",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -367,23 +367,10 @@
     ]
   },
   {
-    "name": "httpcore",
-    "version": "1.0.9",
-    "license": "BSD-3-Clause",
-    "source": "site-packages",
-    "license_files": [
-      "licenses/THIRD_PARTY_NOTICES.txt"
-    ],
-    "license_fingerprint": "fe604c9125281ce34d3414fbf6123f0484950318eb61ad57ba84b9969808e218",
-    "legal_document_hashes": [
-      "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5"
-    ]
-  },
-  {
     "name": "httpcore2",
-    "version": "2.16.0",
+    "version": "2.17.1",
     "license": "BSD-3-Clause",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -393,23 +380,10 @@
     ]
   },
   {
-    "name": "httpx",
-    "version": "0.28.1",
-    "license": "BSD-3-Clause",
-    "source": "site-packages",
-    "license_files": [
-      "licenses/THIRD_PARTY_NOTICES.txt"
-    ],
-    "license_fingerprint": "9130af16d06a1dcb6415401e2d88b0c8d79852a79d2faa7bdca4867ab0af3467",
-    "legal_document_hashes": [
-      "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d"
-    ]
-  },
-  {
     "name": "httpx2",
-    "version": "2.16.0",
+    "version": "2.17.1",
     "license": "BSD-3-Clause",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -433,9 +407,9 @@
   },
   {
     "name": "idna",
-    "version": "3.20",
+    "version": "3.21",
     "license": "BSD-3-Clause",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -472,9 +446,9 @@
   },
   {
     "name": "jiter",
-    "version": "0.18.0",
+    "version": "0.19.0",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -550,9 +524,9 @@
   },
   {
     "name": "markdown-it-py",
-    "version": "4.2.0",
+    "version": "4.3.0",
     "license": "License :: OSI Approved :: MIT License",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -566,7 +540,7 @@
     "name": "mdurl",
     "version": "0.1.2",
     "license": "License :: OSI Approved :: MIT License",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -694,7 +668,7 @@
   },
   {
     "name": "Microsoft.NETCore.App.Runtime.win-x64",
-    "version": "10.0.14",
+    "version": "10.0.15",
     "license": "MIT",
     "source": "dotnet-package",
     "license_files": [
@@ -916,9 +890,9 @@
   },
   {
     "name": "openai",
-    "version": "3.41.0",
+    "version": "3.63.0",
     "license": "Apache-2.0",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -930,9 +904,9 @@
   },
   {
     "name": "packaging",
-    "version": "26.3",
+    "version": "26.4",
     "license": "Apache-2.0 OR BSD-2-Clause",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -944,43 +918,10 @@
     ]
   },
   {
-    "name": "pip",
-    "version": "26.2.2",
-    "license": "MIT",
-    "source": "site-packages",
-    "license_files": [
-      "licenses/THIRD_PARTY_NOTICES.txt"
-    ],
-    "license_fingerprint": "8046bf7158e104c73acea8360fb24abf0244a321c6ad8c398e359a7f34ed3b58",
-    "legal_document_hashes": [
-      "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
-      "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
-      "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
-      "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
-      "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
-      "4eb1fb1705e2def898e81bcba19c3aac80620d27ba3569d6a6df7b4629d1b5c2",
-      "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104",
-      "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d",
-      "81932e77fef4cec306da54caf7d4d221dfd0f6fb6da214c712e36cb95ac47906",
-      "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
-      "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b",
-      "9e98249234446e96ab6cd2ac59cbb2f7bfcb15a8e21a00548e1e14da939b6927",
-      "a8ad31b1c3f40dca5a84119351b8fa8ddc868edd77fad8a8ebf6d8f2d16fa4ae",
-      "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
-      "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
-      "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
-      "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec",
-      "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
-      "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
-      "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
-      "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d"
-    ]
-  },
-  {
     "name": "pyasn1",
     "version": "0.6.5",
     "license": "BSD-2-Clause",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -993,7 +934,7 @@
     "name": "pyasn1_modules",
     "version": "0.4.2",
     "license": "BSD",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1006,7 +947,7 @@
     "name": "pycparser",
     "version": "3.12",
     "license": "BSD-3-Clause",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1017,9 +958,9 @@
   },
   {
     "name": "pydantic",
-    "version": "2.14.1",
+    "version": "2.14.4",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1030,9 +971,9 @@
   },
   {
     "name": "pydantic_core",
-    "version": "2.50.1",
+    "version": "2.50.5",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1045,7 +986,7 @@
     "name": "Pygments",
     "version": "2.21.0",
     "license": "BSD-2-Clause",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1070,9 +1011,9 @@
   },
   {
     "name": "PyYAML",
-    "version": "6.0.3",
+    "version": "6.0.4",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1085,7 +1026,7 @@
     "name": "requests",
     "version": "2.34.2",
     "license": "Apache-2.0",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1099,7 +1040,7 @@
     "name": "rich",
     "version": "15.0.0",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1139,7 +1080,7 @@
     "name": "setuptools",
     "version": "84.2.1",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1192,7 +1133,7 @@
     "name": "sniffio",
     "version": "1.3.1",
     "license": "MIT OR Apache-2.0",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1642,7 +1583,7 @@
     "name": "tenacity",
     "version": "9.1.4",
     "license": "Apache 2.0",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1668,7 +1609,7 @@
     "name": "tqdm",
     "version": "4.70.1",
     "license": "MPL-2.0 AND MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1681,7 +1622,7 @@
     "name": "truststore",
     "version": "0.10.5",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1694,7 +1635,7 @@
     "name": "typing_extensions",
     "version": "4.16.0",
     "license": "PSF-2.0",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1705,9 +1646,9 @@
   },
   {
     "name": "typing-inspection",
-    "version": "0.4.4",
+    "version": "0.4.5",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1720,7 +1661,7 @@
     "name": "urllib3",
     "version": "2.8.0",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1731,9 +1672,9 @@
   },
   {
     "name": "websockets",
-    "version": "17.3",
+    "version": "17.4",
     "license": "BSD-3-Clause",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],
@@ -1746,7 +1687,7 @@
     "name": "wheel",
     "version": "0.48.0",
     "license": "MIT",
-    "source": "site-packages",
+    "source": "wheelhouse",
     "license_files": [
       "licenses/THIRD_PARTY_NOTICES.txt"
     ],

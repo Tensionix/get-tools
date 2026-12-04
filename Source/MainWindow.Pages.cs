@@ -59,6 +59,7 @@ public partial class MainWindow
         {
             CardPressed = PressCard, VersionPressed = PressVersion, Grown = CentreWords,
             Folders = () => (Door.SourceOf(page, _source), _target),
+            PackageState = id => _packageInventory.GetValueOrDefault(id),
         };
         view = new PageView { Page = page, Form = form, Root = root, Cards = cards };
         PageHost.Children.Add(root);
@@ -78,11 +79,16 @@ public partial class MainWindow
         var row = new Grid();
         foreach (var choice in page.Choices)
         {
+            var title = NavName(choice.Name);
+            var face = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, HorizontalAlignment = HorizontalAlignment.Center };
+            if (Icons.Brand(choice.Icon) is { } mark) face.Children.Add(mark);
+            face.Children.Add(title);
             var button = new ToggleButton
             {
                 Classes = { "switch", "section" }, HorizontalAlignment = HorizontalAlignment.Stretch, IsChecked = choice.Id == page.Chosen,
-                Content = new TextBlock { Classes = { "sectionname" }, Text = Upper(choice.Name), HorizontalAlignment = HorizontalAlignment.Center },
+                Content = face,
             };
+            Avalonia.Automation.AutomationProperties.SetName(button, choice.Name);
             Avalonia.Automation.AutomationProperties.SetAutomationId(button, $"choice_{page.Section?.Id}_{page.Id}_{choice.Id}");
             if (choice.Tip.Length > 0) ToolTip.SetTip(button, choice.Name + "\n" + choice.Tip);
             var id = choice.Id;
@@ -144,7 +150,7 @@ public partial class MainWindow
         SourceBar.IsVisible = view.Page.Source;
         BandHost.Content = view.Bands;
         BandHost.IsVisible = view.Bands is not null;
-        PageBar.IsVisible = PageRow.IsVisible || BandHost.IsVisible;
+        PageBar.IsVisible = BandHost.IsVisible;
         ApplyBusy();
         CentreWords();
     }

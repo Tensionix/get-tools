@@ -1,12 +1,12 @@
 # Audion Build Licenses Scan Report
 
 - Project: **Audion Get Tools** (`audion-get-tools`)
-- Run: `20261029T012235Z_audion-get-tools_f0230e3b`
+- Run: `20261204T033513Z_audion-get-tools_00e738af`
 - Scan root (from the project root): `.`
 - Output (from the project root): `licenses`
 - Status: **PASS**
-- Components: 131
-- Bundled: 131
+- Components: 128
+- Bundled: 128
 - Optional runtime: 0
 
 ## Issues
@@ -18,7 +18,7 @@ No issues detected.
 | Component | Change | Old | New |
 |---|---|---:|---:|
 | annotated-types | `UNCHANGED` | 0.8.0 | 0.8.0 |
-| anyio | `UNCHANGED` | 4.15.1 | 4.15.1 |
+| anyio | `UNCHANGED` | 4.16.0 | 4.16.0 |
 | Audion launcher | `UNCHANGED` | bundled | bundled |
 | Avalonia | `UNCHANGED` | 12.1.3 | 12.1.3 |
 | Avalonia.Angle.Windows.Natives | `UNCHANGED` | 2.1.27548.20260419 | 2.1.27548.20260419 |
@@ -33,33 +33,31 @@ No issues detected.
 | Avalonia.Themes.Fluent | `UNCHANGED` | 12.1.3 | 12.1.3 |
 | Avalonia.Win32 | `UNCHANGED` | 12.1.3 | 12.1.3 |
 | Avalonia.X11 | `UNCHANGED` | 12.1.3 | 12.1.3 |
-| certifi | `UNCHANGED` | 2026.10.23 | 2026.10.23 |
+| certifi | `UNCHANGED` | 2026.11.20 | 2026.11.20 |
 | cffi | `UNCHANGED` | 2.1.1 | 2.1.1 |
-| charset-normalizer | `UNCHANGED` | 3.5.2 | 3.5.2 |
+| charset-normalizer | `UNCHANGED` | 3.5.3 | 3.5.3 |
 | colorama | `UNCHANGED` | 0.4.6 | 0.4.6 |
-| cryptography | `UNCHANGED` | 50.0.2 | 50.0.2 |
+| cryptography | `UNCHANGED` | 51.0.0 | 51.0.0 |
 | distro | `UNCHANGED` | 1.9.0 | 1.9.0 |
 | fzf | `UNCHANGED` | bundled | bundled |
-| google-auth | `UNCHANGED` | 2.62.0 | 2.62.0 |
-| google-genai | `UNCHANGED` | 2.33.0 | 2.33.0 |
+| google-auth | `UNCHANGED` | 2.63.3 | 2.63.3 |
+| google-genai | `UNCHANGED` | 3.7.0 | 3.7.0 |
 | h11 | `UNCHANGED` | 0.16.0 | 0.16.0 |
 | HarfBuzzSharp | `UNCHANGED` | 8.3.1.3 | 8.3.1.3 |
 | HarfBuzzSharp.NativeAssets.Win32 | `UNCHANGED` | 8.3.1.3 | 8.3.1.3 |
-| httpcore | `UNCHANGED` | 1.0.9 | 1.0.9 |
-| httpcore2 | `UNCHANGED` | 2.16.0 | 2.16.0 |
-| httpx | `UNCHANGED` | 0.28.1 | 0.28.1 |
-| httpx2 | `UNCHANGED` | 2.16.0 | 2.16.0 |
+| httpcore2 | `UNCHANGED` | 2.17.1 | 2.17.1 |
+| httpx2 | `UNCHANGED` | 2.17.1 | 2.17.1 |
 | Humanizer.Core | `UNCHANGED` | 2.14.1 | 2.14.1 |
-| idna | `UNCHANGED` | 3.20 | 3.20 |
+| idna | `UNCHANGED` | 3.21 | 3.21 |
 | Inter | `UNCHANGED` | 3.019 | 3.019 |
 | JetBrains Mono | `UNCHANGED` | 2.211 | 2.211 |
-| jiter | `UNCHANGED` | 0.18.0 | 0.18.0 |
+| jiter | `UNCHANGED` | 0.19.0 | 0.19.0 |
 | Json.More.Net | `UNCHANGED` | 2.1.1 | 2.1.1 |
 | JsonPointer.Net | `UNCHANGED` | 5.3.1 | 5.3.1 |
 | JsonSchema.Net | `UNCHANGED` | 7.4.0 | 7.4.0 |
 | Lucide | `UNCHANGED` | 1.48.0 | 1.48.0 |
 | Markdig.Signed | `UNCHANGED` | 0.44.0 | 0.44.0 |
-| markdown-it-py | `UNCHANGED` | 4.2.0 | 4.2.0 |
+| markdown-it-py | `UNCHANGED` | 4.3.0 | 4.3.0 |
 | mdurl | `UNCHANGED` | 0.1.2 | 0.1.2 |
 | MicroCom.Runtime | `UNCHANGED` | 0.11.6 | 0.11.6 |
 | Microsoft.ApplicationInsights | `UNCHANGED` | 2.23.0 | 2.23.0 |
@@ -70,7 +68,7 @@ No issues detected.
 | Microsoft.Management.Infrastructure | `UNCHANGED` | 3.0.0 | 3.0.0 |
 | Microsoft.Management.Infrastructure.CimCmdlets | `UNCHANGED` | 7.6.6 | 7.6.6 |
 | Microsoft.Management.Infrastructure.Runtime.Win | `UNCHANGED` | 3.0.0 | 3.0.0 |
-| Microsoft.NETCore.App.Runtime.win-x64 | `UNCHANGED` | 10.0.14 | 10.0.14 |
+| Microsoft.NETCore.App.Runtime.win-x64 | `UNCHANGED` | 10.0.15 | 10.0.15 |
 | Microsoft.PowerShell.Commands.Diagnostics | `UNCHANGED` | 7.6.6 | 7.6.6 |
 | Microsoft.PowerShell.Commands.Management | `UNCHANGED` | 7.6.6 | 7.6.6 |
 | Microsoft.PowerShell.Commands.Utility | `UNCHANGED` | 7.6.6 | 7.6.6 |
@@ -87,17 +85,16 @@ No issues detected.
 | Microsoft.WSMan.Management | `UNCHANGED` | 7.6.6 | 7.6.6 |
 | Microsoft.WSMan.Runtime | `UNCHANGED` | 7.6.6 | 7.6.6 |
 | Newtonsoft.Json | `UNCHANGED` | 13.0.4 | 13.0.4 |
-| openai | `UNCHANGED` | 3.41.0 | 3.41.0 |
-| packaging | `UNCHANGED` | 26.3 | 26.3 |
-| pip | `UNCHANGED` | 26.2.2 | 26.2.2 |
+| openai | `UNCHANGED` | 3.63.0 | 3.63.0 |
+| packaging | `UNCHANGED` | 26.4 | 26.4 |
 | pyasn1 | `UNCHANGED` | 0.6.5 | 0.6.5 |
 | pyasn1_modules | `UNCHANGED` | 0.4.2 | 0.4.2 |
 | pycparser | `UNCHANGED` | 3.12 | 3.12 |
-| pydantic | `UNCHANGED` | 2.14.1 | 2.14.1 |
-| pydantic_core | `UNCHANGED` | 2.50.1 | 2.50.1 |
+| pydantic | `UNCHANGED` | 2.14.4 | 2.14.4 |
+| pydantic_core | `UNCHANGED` | 2.50.5 | 2.50.5 |
 | Pygments | `UNCHANGED` | 2.21.0 | 2.21.0 |
 | Python Embedded | `UNCHANGED` | 3.12.x | 3.12.x |
-| PyYAML | `UNCHANGED` | 6.0.3 | 6.0.3 |
+| PyYAML | `UNCHANGED` | 6.0.4 | 6.0.4 |
 | requests | `UNCHANGED` | 2.34.2 | 2.34.2 |
 | rich | `UNCHANGED` | 15.0.0 | 15.0.0 |
 | runtime.native.System.Data.SqlClient.sni | `UNCHANGED` | 4.4.0 | 4.4.0 |
@@ -144,9 +141,9 @@ No issues detected.
 | tqdm | `UNCHANGED` | 4.70.1 | 4.70.1 |
 | truststore | `UNCHANGED` | 0.10.5 | 0.10.5 |
 | typing_extensions | `UNCHANGED` | 4.16.0 | 4.16.0 |
-| typing-inspection | `UNCHANGED` | 0.4.4 | 0.4.4 |
+| typing-inspection | `UNCHANGED` | 0.4.5 | 0.4.5 |
 | urllib3 | `UNCHANGED` | 2.8.0 | 2.8.0 |
-| websockets | `UNCHANGED` | 17.3 | 17.3 |
+| websockets | `UNCHANGED` | 17.4 | 17.4 |
 | wheel | `UNCHANGED` | 0.48.0 | 0.48.0 |
 
 ## Licence rules

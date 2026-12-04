@@ -1,0 +1,4 @@
+Hairline Icons by Hairline UI (MIT)
+https://github.com/Hairline-UI/hairline-icons
+Revision 7f5f6df224af0d19bf5211431374efc495fe058f
+60 px alpha masks from upstream outline and solid SVGs.

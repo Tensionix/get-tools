@@ -86,6 +86,8 @@ extra checkbox. `Update WinGet` updates the manager itself.
 
 ### Download without installing: installer or portable, fresh from the authors
 
+If WinGet cannot install or update an app, check your connection and whether it can reach the publisher's server. Some sources may be reachable from your network through a VPN. Download the official installer from the package card or the publisher's page to install or update the app manually.
+
 Every card carries three small buttons, and that is half the point of the
 program. The green arrow downloads the installer into `Downloads` of the
 download folder without running it. The crimson box downloads the zip or
@@ -114,13 +116,11 @@ blocks so that next time it is a card.
 
 ### AI Package Planner
 
-Describe the task in words, "a video editor's workstation with Resolve and
-FFmpeg", and an LLM (OpenAI or Gemini) proposes packages. Every candidate is
-checked through `winget search`, only exact IDs make it into the plan, and only
-those you tick get installed. Keys and models live on the `Models` tab,
-instruction templates are pinned and reused. Installation goes the usual
-protected way; the LLM runs nothing. More:
-[user guide](USER_GUIDE_EN.md#ai-package-planner).
+Open **WinGet → AI** to describe a task and choose OpenAI or Gemini. Keys, models
+and reusable instruction templates are part of the plan form. Review the WinGet
+IDs before choosing an action. Use the agent skill to review the plan in chat,
+with a configured API key or with the agent doing the package selection directly.
+[User guide](USER_GUIDE_EN.md#ai-package-planner) · [Agent skill](../SKILL.md).
 
 ### Vendor Downloads
 

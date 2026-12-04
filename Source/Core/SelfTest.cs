@@ -153,6 +153,12 @@ public static class SelfTest
         var drivers = _told?.Layout.Sections.FirstOrDefault(section => section.Id == "drivers");
         var ids = string.Join(",", drivers?.Pages.Select(page => page.Id) ?? Enumerable.Empty<string>());
         report.Check("makers: DRIVERS stand by the kind of device", ids == "gpu,chipset,wifi,bluetooth,ethernet,audio,this_machine", ids);
+        var gpu = drivers?.Pages.FirstOrDefault(page => page.Id == "gpu");
+        report.Check("makers: GPU choices have packaged brand marks",
+            gpu?.Choices.Count == 4 && gpu.Choices.All(choice => Icons.Brand(choice.Icon) is not null));
+        var blackmagic = _told?.Layout.Sections.FirstOrDefault(section => section.Id == "media")?.Pages.FirstOrDefault(page => page.Id == "blackmagic");
+        report.Check("makers: the Blackmagic page has its short name and mark",
+            blackmagic is { Title: "Blackmagic", TitleRu: "Blackmagic" } && Icons.Brand(blackmagic.Icon) is not null);
         if (drivers?.Pages.FirstOrDefault(page => page.Id == "wifi") is not { } wifi) return;
         string Fixes() => string.Join(",", wifi.Fixed.OrderBy(pair => pair.Key, StringComparer.Ordinal).Select(pair => pair.Key + "=" + FieldKinds.Text(pair.Value)));
         report.Check("makers: a page opens on one of its makers, and fixes what that one names", wifi.Choices.Any(choice => choice.Id == wifi.Chosen) && wifi.Fixed.ContainsKey("vendor"), wifi.Chosen + " | " + Fixes());

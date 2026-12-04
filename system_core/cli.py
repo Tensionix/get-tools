@@ -290,6 +290,18 @@ def command_run(args: argparse.Namespace) -> int:
     return EXIT_STOPPED if stopped else EXIT_OK if result.ok else EXIT_FAILED
 
 
+def command_packages(args: argparse.Namespace) -> int:
+    from system_core.services.winget_service import package_inventory
+
+    root = Path(args.root).resolve() if args.root else ROOT
+    try:
+        say(json.dumps({"packages": package_inventory(root)}, ensure_ascii=False))
+        return EXIT_OK
+    except RuntimeError as exc:
+        say(json.dumps({"error": str(exc)}, ensure_ascii=False))
+        return EXIT_FAILED
+
+
 def form_node(args: argparse.Namespace, manifest):
     """The node a question is about: it need not run anything - a form may stand on the parent of its buttons."""
     node = model.find_node(manifest, args.operation, runs=False)
@@ -409,6 +421,7 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command")
 
     commands.add_parser("describe", help="The manifest as JSON: sections, operations, fields").set_defaults(func=command_describe)
+    commands.add_parser("packages", help="Installed packages and updates as JSON").set_defaults(func=command_packages)
 
     run = commands.add_parser("run", help="Run an operation of the manifest")
     run.add_argument("--operation", required=True, help="The id of the operation")

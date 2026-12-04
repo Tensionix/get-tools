@@ -60,6 +60,12 @@ class JobResult:
     data: dict[str, Any]
 
 
+class JobFailure(RuntimeError):
+    def __init__(self, message: str, data: dict[str, Any]):
+        super().__init__(message)
+        self.data = data
+
+
 # A parameter of these names is a secret: the GitHub token goes to its service as a parameter,
 # and the line "Parameters: ..." went to the screen and into the log file with the token in it.
 SENSITIVE_PARAMETER_PARTS = (
@@ -185,7 +191,7 @@ def execute_operation(
             context.log(f"Stopped: {exc}")
             return JobResult(False, f"{exc.__class__.__name__}: {exc}", {"cancelled": True})
         context.log(traceback.format_exc())
-        return JobResult(False, f"{exc.__class__.__name__}: {exc}", {})
+        return JobResult(False, f"{exc.__class__.__name__}: {exc}", exc.data if isinstance(exc, JobFailure) else {})
 
     finally:
         context.activity("")

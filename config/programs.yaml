@@ -42,6 +42,39 @@ shelves:
             name: "Ventoy"
             portable: {source: github, repo: "ventoy/Ventoy", asset: '-windows\.zip$'}
 
+  # SYSTEM / IDE downloads
+  ide:
+    blocks:
+      - title: "Editors and agent tools"
+        title_ru: "Редакторы и агенты"
+        programs:
+          - id: bb
+            name: "bb"
+            about: "The Windows x64 desktop installer is an alpha build. Git for Windows is required."
+            about_ru: "Установщик Windows x64 в альфа-версии. Нужен Git for Windows."
+            installer: {source: github, repo: "get-bb/bb", asset: '^bb-[\d.]+-x64\.exe$'}
+          - id: zed
+            name: "Zed"
+            installer: {source: github, repo: "zed-industries/zed", asset: '^Zed-x86_64\.exe$'}
+          - id: passenger
+            name: "Passenger"
+            installer: {source: github, repo: "Zaneris/passenger", asset: '^Passenger-windows-x64\.exe$'}
+            portable: {source: github, repo: "Zaneris/passenger", asset: '^Passenger-windows-x64-portable\.zip$'}
+          - id: orca
+            name: "Orca"
+            installer: {source: github, repo: "stablyai/orca", asset: '^orca-windows-setup\.exe$'}
+          - id: t3code
+            name: "T3 Code"
+            installer: {source: github, repo: "pingdotgg/t3code", asset: '^T3-Code-[\d.]+-x64\.exe$'}
+          - id: herdr-app
+            name: "Herdr Desktop"
+            about: "Official Windows x64 distribution archive."
+            about_ru: "Официальный архив настольной сборки Windows x64."
+            installer: {source: herdr, component: "app"}
+          - id: herdr-tui
+            name: "Herdr TUI"
+            portable: {source: github, repo: "herdrdev/herdr", asset: '^herdr-windows-x86_64\.zip$'}
+
   # SYSTEM / Utilities
   utilities:
     blocks:

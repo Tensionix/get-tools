@@ -3,7 +3,7 @@
         xmlns:views="using:AudionGetTools.Views"
         x:Class="AudionGetTools.MainWindow"
         Title="Audion Get Tools"
-        Width="1500" Height="880" MinWidth="1180" MinHeight="700"
+        Width="1500" Height="820" MinWidth="1080" MinHeight="550"
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource AppBg}"
         Foreground="{DynamicResource TextMain}"
@@ -11,9 +11,8 @@
         Icon="avares://AudionGetTools/Assets/app.ico"
         FontSize="{DynamicResource FontBase}">
   <!--
-    The standard layout of the Audion windows: the program and its look in the header, the sections
-    as a band under it, the pages of the chosen section as a second band, the cards of the page on
-    the left, the terminal on the right, the state at the bottom. What the bands and the cards
+    The program in the header, major sections in one row, their pages in the left rail,
+    the cards and the terminal in the workspace, and the state at the bottom. What the sections and cards
     hold is not written here: the door tells it (config\window_layout.yaml, config\tool_manifest.yaml).
   -->
   <Grid RowDefinitions="Auto,*">
@@ -45,9 +44,9 @@
         </ToggleButton>
         <!-- The program itself, at the far right, as Audion Disk Tools has it: each opens its sheet in
              place of the sections (MainWindow.Sheets.cs). -->
-        <ToggleButton x:Name="SheetSettings" Classes="switch" Content="SETTINGS" Margin="8,0,4,0"
+        <ToggleButton x:Name="SheetSettings" Classes="switch" Content="НАСТРОЙКИ" Margin="8,0,4,0"
                       ToolTip.Tip="Настройки окна: папка загрузок по умолчанию, цвета, шрифты и размеры."/>
-        <ToggleButton x:Name="SheetAbout" Classes="switch" Content="ABOUT" Margin="0"
+        <ToggleButton x:Name="SheetAbout" Classes="switch" Content="О ПРОГРАММЕ" Margin="0"
                       ToolTip.Tip="О программе: версия, папки, автор."/>
       </StackPanel>
     </Grid>
@@ -56,28 +55,37 @@
     </Grid>
   </Border>
 
-  <Grid Grid.Row="1" x:Name="Shell" RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="10,8,10,10" Focusable="True">
+  <Grid Grid.Row="1" x:Name="Shell" RowDefinitions="Auto,*,Auto" ColumnDefinitions="Auto,*" Margin="10,8,10,10" Focusable="True">
 
-    <!-- The sections: one band across the window, each with its sign and a line of what it is for. -->
-    <Grid Grid.Row="1" x:Name="SectionRow" Margin="0,0,0,6"/>
+    <Grid Grid.Row="0" Grid.ColumnSpan="2" x:Name="SectionRow" Margin="0,0,0,6"/>
 
-    <Grid Grid.Row="3" x:Name="Zones" ColumnDefinitions="*,9,560">
+    <Border Grid.Row="1" x:Name="NavigationRail" Classes="frame" Width="158" Margin="0,0,8,0" Padding="6">
+      <Grid RowDefinitions="Auto,*">
+        <Button x:Name="RailToggle" Classes="tool" HorizontalAlignment="Right" Margin="0,0,0,6"/>
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="PageRow" Spacing="3"/>
+        </ScrollViewer>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" Grid.Column="1" x:Name="Zones" ColumnDefinitions="*,9,360">
 
       <!-- Left: the cards of the page - an operation with its form, or a block of buttons. -->
-      <Border Grid.Column="0" x:Name="LeftZone" Classes="frame" MinWidth="560">
+      <Border Grid.Column="0" x:Name="LeftZone" Classes="frame" MinWidth="480">
         <Grid RowDefinitions="Auto,Auto,Auto,*">
           <!-- The actions of a page with one form: its name, its buttons, "back to the defaults".
                They stay in sight while the form under them scrolls. -->
           <Border Grid.Row="0" x:Name="ActionBar" Classes="hsep" BorderThickness="0,0,0,1" Margin="0" Padding="12,8,10,8" IsVisible="False">
-            <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*,Auto">
               <TextBlock Grid.Column="0" x:Name="ActionTitle" Classes="pagetitle"/>
               <!-- One search for all the lists of the page - on the pages the layout gives one (`filter`): a catalogue. -->
-              <TextBox Grid.Column="1" x:Name="PageSearchBox" Classes="masks" Width="220" Height="24" MinHeight="24" Padding="8,0" Margin="14,0,0,0"
+              <TextBox Grid.Row="1" Grid.ColumnSpan="3" x:Name="PageSearchBox" Classes="masks" Width="420" MaxWidth="420" HorizontalAlignment="Left"
+                       Height="24" MinHeight="24" Padding="8,0" Margin="0,6,0,0"
                        VerticalContentAlignment="Center" VerticalAlignment="Center" PlaceholderText="поиск по странице" IsVisible="False"
                        AutomationProperties.AutomationId="search_page"
                        ToolTip.Tip="Показать на всей странице карточки, в названии которых есть каждое набранное слово. Отметки спрятанных карточек остаются."/>
-              <WrapPanel Grid.Column="2" x:Name="ActionButtons" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-              <Button Grid.Column="3" x:Name="ActionReset" Classes="tool" Margin="6,0,0,0" VerticalAlignment="Center"
+              <WrapPanel Grid.Column="1" x:Name="ActionButtons" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+              <Button Grid.Column="2" x:Name="ActionReset" Classes="tool" Margin="6,0,0,0" VerticalAlignment="Center"
                       ToolTip.Tip="К умолчаниям: вернуть поля этой страницы к значениям программы.">
                 <Path Classes="icon" Tag="undo-2"/>
               </Button>
@@ -88,11 +96,8 @@
                all"): the pages of the chosen section, then the pages of the form in sight when it has
                them. Both are bands of large switches, as the sections over them, without a line of
                description; neither scrolls away with the form. -->
-          <Border Grid.Row="1" x:Name="PageBar" Classes="hsep" BorderThickness="0,0,0,1" Margin="0" Padding="10,8,10,8">
-            <StackPanel Spacing="6">
-              <views:EvenRow x:Name="PageRow" Spacing="6"/>
-              <ContentControl x:Name="BandHost" IsVisible="False"/>
-            </StackPanel>
+          <Border Grid.Row="1" x:Name="PageBar" Classes="hsep" BorderThickness="0,0,0,1" Margin="0" Padding="10,8,10,8" IsVisible="False">
+            <ContentControl x:Name="BandHost" IsVisible="False"/>
           </Border>
           <!-- Where the operations of the page read from - on the pages that read a folder alone (`source`
                of the layout): the JSON of an import, driver packages for the image. -->
@@ -121,7 +126,7 @@
       <GridSplitter Grid.Column="1" ResizeDirection="Columns"/>
 
       <!-- Right: where the downloads go, and the terminal. -->
-      <Grid Grid.Column="2" RowDefinitions="Auto,*" MinWidth="420">
+      <Grid Grid.Column="2" RowDefinitions="Auto,*" MinWidth="336">
 
         <Border Grid.Row="0" Classes="card" Padding="9,7,8,7" Margin="0,0,0,8">
           <Grid ColumnDefinitions="Auto,*,Auto">
@@ -224,7 +229,7 @@
     </Grid>
 
     <!-- SETTINGS or ABOUT, in place of the sections and their pages; the state below stays in sight. -->
-    <Border Grid.Row="1" Grid.RowSpan="3" x:Name="SheetHost" Classes="frame" IsVisible="False">
+    <Border Grid.Row="0" Grid.RowSpan="2" Grid.ColumnSpan="2" x:Name="SheetHost" Classes="frame" IsVisible="False">
       <Panel>
         <ScrollViewer x:Name="SheetScroll" Margin="22,18" HorizontalScrollBarVisibility="Disabled">
           <StackPanel x:Name="SheetBody" Spacing="6" MaxWidth="1120" HorizontalAlignment="Center"/>
@@ -237,7 +242,7 @@
     </Border>
 
     <!-- The state: what the window is doing, how far a run is, and STOP while it goes. -->
-    <Grid Grid.Row="4" ColumnDefinitions="*,Auto,Auto" Margin="2,7,0,0" MinHeight="26">
+    <Grid Grid.Row="2" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto,Auto" Margin="2,7,0,0" MinHeight="26">
       <TextBlock Grid.Column="0" x:Name="StatusText" Classes="status" Text="Готово." TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,18,0"/>
       <ProgressBar Grid.Column="1" x:Name="ProgressBar" Minimum="0" Maximum="100" Width="240" Height="6" Margin="0,0,10,0" VerticalAlignment="Center" IsVisible="False"/>
       <Button Grid.Column="2" x:Name="StopButton" Classes="small burn" IsVisible="False"

@@ -32,7 +32,7 @@ public partial class MainWindow
         SheetSettings.IsChecked = _sheet == "settings";
         SheetAbout.IsChecked = _sheet == "about";
         bool open = _sheet.Length > 0;
-        SectionRow.IsVisible = Zones.IsVisible = !open;
+        SectionRow.IsVisible = NavigationRail.IsVisible = Zones.IsVisible = !open;
         SheetHost.IsVisible = open;
         FillSheet();
         if (!open) Shell.Focus();

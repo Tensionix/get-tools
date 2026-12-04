@@ -36,6 +36,8 @@ Everything that changes the system asks for confirmation before it runs; downloa
 
 ## Downloading without installing
 
+If WinGet hits a download error while installing or updating, check the connection. The publisher's server may be temporarily unavailable or reachable from your network only through a VPN. Choose **Download the installer** on the package card or open the publisher's page. Run the official installer yourself to install or update the app.
+
 Every program in the list has small buttons to the right of its name. They do not touch the checkbox: pressing a button neither selects nor clears the entry, so the usual workflow stays the same.
 
 | Button | What it does |
@@ -228,22 +230,15 @@ Primary value:
 
 ### Main Workflow Model
 
-The section has two tabs:
+Open **WinGet → AI**. The **Plan** block contains the task, instructions, provider and model. After building and reviewing the plan, open **From the plan**. Search and single-package actions are in **Exact ID**.
 
-| Tab | Purpose |
-| --- | --- |
-| `Planner` | AI task, instruction template, instruction editor, plan building, WinGet search, and selected exact-ID execution. |
-| `Models` | OpenAI/Gemini provider selection, keys, models, manual overrides, reasoning, and model checks. |
+### Working with an agent
 
-Top-right CTA in the section navigation:
+Ask the agent to read the [Get Tools skill](../SKILL.md) and tell it what to do. “Download the latest DaVinci Resolve Studio” fetches the stable archive from Blackmagic. “Update all apps through WinGet” runs the standard batch update and reports skipped or failed packages.
 
-`RUN SELECTED WITH AI`
+For package discovery, the agent shows a plan with exact IDs. Select the packages and choose a check, install, update or download. In the provider settings you can choose OpenAI or Gemini with the API key already configured in Get Tools and opt in to sharing installed IDs or a catalog summary.
 
-It opens the final form for running selected packages from the last AI plan. This is the main user CTA after a plan has already been generated and reviewed.
-
-`Build plan` stays as the first button in the `Actions` grid because it starts planning; it is not the final execution step.
-
-### Planner Fields
+### Fields in Build Plan
 
 #### AI task
 
@@ -306,7 +301,7 @@ How many `winget search` rows to collect for each suggested package.
 
 Smaller values are faster and cleaner. Larger values are useful for ambiguous searches.
 
-### Planner Actions
+### Actions on the AI Page
 
 | Action | Behavior | Type |
 | --- | --- | --- |
@@ -365,7 +360,7 @@ Only usable exact IDs are exposed as checkboxes for running the AI plan.
 
 ### Running Selected IDs From The AI Plan
 
-The final flow opens from the top CTA `RUN SELECTED WITH AI` or the `Run selected from last AI plan` button in the action grid.
+Open **From the plan → Run selected from last AI plan**.
 
 The form contains:
 
@@ -434,9 +429,9 @@ Runs batch update for one ID.
 
 Runs the normal protected uninstall-by-ID path.
 
-### Models
+### Models and Provider
 
-The `Models` tab manages provider and model selection. It does not install packages.
+The provider and model fields are in the **Build plan** form.
 
 Fields:
 
@@ -496,20 +491,20 @@ Core rules:
 
 ### Typical User Flow
 
-1. Open `AI Package Planner`.
-2. On `Planner`, fill `AI task`.
+1. Open **WinGet → AI**.
+2. Enter the `AI task` in **Build plan**.
 3. Keep or choose `Instruction template`.
 4. Edit `AI planner instruction` only if needed.
 5. Click `Build plan`.
 6. Review the log and plan report.
-7. Click `RUN SELECTED WITH AI`.
+7. Open **From the plan → Run selected from last AI plan**.
 8. Choose an action and exact IDs from the last plan.
 9. Confirm execution.
 
 ### Typical DevOps Flow
 
 1. Configure `config\api_key_openai.txt` or `config\api_key_gemini.txt`.
-2. Check the model on `Models`.
+2. Check the model in **Build plan**.
 3. Pin the working model and key.
 4. Create and pin a prompt template for the workflow.
 5. Build plans with `Build plan`.
@@ -604,7 +599,7 @@ A section is a large button under the header, a page is a button of the row unde
 
 **MEDIA** - Editing and graphics, straight from their makers
 
-- Blackmagic Design: `Download` (`Link only`)
+- Blackmagic: `Download` (`Link only`)
 - Affinity: `Download` (`Link only`)
 - Craft: `Download` (`Link only`)
 - Games: `Download` (`Link only`)
@@ -614,6 +609,7 @@ A section is a large button under the header, a page is a button of the row unde
 - Runtimes: `Check MSVC runtimes`; `Install MSVC 2015+`; `Update MSVC 2015+`; `Install MSVC Legacy`; `Install MSVC All-in-One (TechPowerUp)`; `MSVC All-in-One (TechPowerUp)`; `Install MSVC AIO (abbodi1406)`; `MSVC AIO (abbodi1406)`
 - Utilities: `Download` (`Link only`)
 - WinUtil: `WinUtil`
+- IDE downloads: `Download` (`Link only`)
 
 **DRIVERS** - Drivers of this machine and of any hardware
 
@@ -658,7 +654,7 @@ Install every package ticked in the catalogue. A package that is already install
 
 **Developer tools** — cards with checkboxes, any set.
 - Default: empty
-- Options (34 items): Everything; WinMerge; Notepad++; yt-dlp; RHash; Git; Visual Studio Code; VSCodium; GitHub Desktop; GitKraken; FFmpeg; btop4win; PowerToys; Total Commander; Far Manager; grepWin; Python 3.12; Python 3.13; Node.js; JetBrains Mono Nerd Font; JetBrains Toolbox; IntelliJ IDEA Community; PyCharm Community; WebStorm; ShareX; GitHub CLI · gh; uv (Python); ripgrep; fd; fzf; jq; bat; gsudo; .NET SDK 10 — Builds programs on .NET 10, windows on Avalonia among them. To run finished programs the Desktop Runtime is enough.
+- Options (40 items): Everything; WinMerge; Notepad++; yt-dlp; RHash; Git; Visual Studio Code; Zed; Orca; T3 Code; Herdr TUI; herdr-core; VSCodium; GitHub Desktop; GitKraken; FFmpeg; btop4win; PowerToys; Total Commander; Far Manager; grepWin; Python 3.12; Python 3.13; Python 3.14; Node.js; JetBrains Mono Nerd Font; JetBrains Toolbox; IntelliJ IDEA Community; PyCharm Community; WebStorm; ShareX; GitHub CLI · gh; uv (Python); ripgrep; fd; fzf; jq; bat; gsudo; .NET SDK 10 — Builds programs on .NET 10, windows on Avalonia among them. To run finished programs the Desktop Runtime is enough.
 
 **AI** — cards with checkboxes, any set.
 - Default: empty
@@ -739,7 +735,7 @@ Update the packages ticked in the catalogue. A package that is not installed or 
 
 **Developer tools** — cards with checkboxes, any set.
 - Default: empty
-- Options (34 items): Everything; WinMerge; Notepad++; yt-dlp; RHash; Git; Visual Studio Code; VSCodium; GitHub Desktop; GitKraken; FFmpeg; btop4win; PowerToys; Total Commander; Far Manager; grepWin; Python 3.12; Python 3.13; Node.js; JetBrains Mono Nerd Font; JetBrains Toolbox; IntelliJ IDEA Community; PyCharm Community; WebStorm; ShareX; GitHub CLI · gh; uv (Python); ripgrep; fd; fzf; jq; bat; gsudo; .NET SDK 10 — Builds programs on .NET 10, windows on Avalonia among them. To run finished programs the Desktop Runtime is enough.
+- Options (40 items): Everything; WinMerge; Notepad++; yt-dlp; RHash; Git; Visual Studio Code; Zed; Orca; T3 Code; Herdr TUI; herdr-core; VSCodium; GitHub Desktop; GitKraken; FFmpeg; btop4win; PowerToys; Total Commander; Far Manager; grepWin; Python 3.12; Python 3.13; Python 3.14; Node.js; JetBrains Mono Nerd Font; JetBrains Toolbox; IntelliJ IDEA Community; PyCharm Community; WebStorm; ShareX; GitHub CLI · gh; uv (Python); ripgrep; fd; fzf; jq; bat; gsudo; .NET SDK 10 — Builds programs on .NET 10, windows on Avalonia among them. To run finished programs the Desktop Runtime is enough.
 
 **AI** — cards with checkboxes, any set.
 - Default: empty
@@ -1036,7 +1032,7 @@ Tooltip: WinGet gives the current release; here the vendor's own catalog lists e
 **Vendor** — tabs at the top of the form.
 - Tooltip: Whose catalog to browse. Windows (UUP dump): every Windows 11 and 10 build with its cumulative update, as a script package that builds the ISO from Microsoft's own files. TechPowerUp: AMD, Intel and Qualcomm drivers plus the site's utilities, monitors, benchmarks and video BIOS flashers, every version. NVIDIA: Game Ready and Studio drivers by chip generation, NVIDIA App, Broadcast, CUDA Toolkit and DLSS. Blackmagic: Resolve, Fusion, RAW, Desktop Video and the whole catalog. Affinity: Photo, Designer, Publisher 2 and the unified Affinity 3.
 - Default: Windows (UUP dump)
-- Options: Windows (UUP dump); TechPowerUp — TechPowerUp's catalog with the whole version history of every entry: AMD, Intel and Qualcomm drivers, tuning utilities (DDU, NVCleanstall, ThrottleStop...), monitors (GPU-Z, CPU-Z, AIDA64), benchmarks and video BIOS flashers. NVIDIA drivers and DLSS stay on the NVIDIA tab.; Windows Update — The drivers Windows Update gives, taken by hand from the Microsoft Update Catalog: bare WHQL drivers signed by Microsoft, without the vendor's programs. Realtek, MediaTek, Qualcomm, Broadcom, Killer and Marvell network, Wi-Fi, Bluetooth and sound drivers, Intel Management Engine and RST. The list is searched by the hardware id of this PC's own device; the newest driver for it is ticked unless the device runs it already. A package is checked for Microsoft's signature and unpacked into its folder.; Intel Chipset — Intel Chipset Device Software - the chipset INF: the package that names the devices of an Intel board to Windows. Every package from 10.0.13 on. The Intel devices of this PC choose the package: the newest one that carries their INF files is ticked. The sources in turn: Intel's own server, then unofficial ones - the web archive's copy, station-drivers.com, the archive of FirstEverTech's Universal Intel Chipset Updater. Whatever the source, every installer is checked for the signature of Intel Corporation, and a zip is unpacked into its folder.; NVIDIA; Blackmagic Design; Affinity; Programs — Programs taken as files, the newest their makers publish: the installer, or the portable build with the Portable button. Boot media (Media Creation Tool, Rufus, Ventoy), system utilities, tools for tests of FPS, memory and cooling, game launchers. A file comes from its maker - a release page on GitHub, a fixed address, or WinGet's own download; nothing is installed. The list is config\programs.yaml.
+- Options: Windows (UUP dump); TechPowerUp — TechPowerUp's catalog with the whole version history of every entry: AMD, Intel and Qualcomm drivers, tuning utilities (DDU, NVCleanstall, ThrottleStop...), monitors (GPU-Z, CPU-Z, AIDA64), benchmarks and video BIOS flashers. NVIDIA drivers and DLSS stay on the NVIDIA tab.; Windows Update — The drivers Windows Update gives, taken by hand from the Microsoft Update Catalog: bare WHQL drivers signed by Microsoft, without the vendor's programs. Realtek, MediaTek, Qualcomm, Broadcom, Killer and Marvell network, Wi-Fi, Bluetooth and sound drivers, Intel Management Engine and RST. The list is searched by the hardware id of this PC's own device; the newest driver for it is ticked unless the device runs it already. A package is checked for Microsoft's signature and unpacked into its folder.; Intel Chipset — Intel Chipset Device Software - the chipset INF: the package that names the devices of an Intel board to Windows. Every package from 10.0.13 on. The Intel devices of this PC choose the package: the newest one that carries their INF files is ticked. The sources in turn: Intel's own server, then unofficial ones - the web archive's copy, station-drivers.com, the archive of FirstEverTech's Universal Intel Chipset Updater. Whatever the source, every installer is checked for the signature of Intel Corporation, and a zip is unpacked into its folder.; NVIDIA; Blackmagic; Affinity; Programs — Programs taken as files, the newest their makers publish: the installer, or the portable build with the Portable button. Boot media (Media Creation Tool, Rufus, Ventoy), system utilities, tools for tests of FPS, memory and cooling, game launchers. A file comes from its maker - a release page on GitHub, a fixed address, or WinGet's own download; nothing is installed. The list is config\programs.yaml.
 
 **Device** — a row of switches, one choice.
 - Tooltip: The kind of device the driver is for. These are the drivers Windows Update installs by itself, taken by hand from the Microsoft Update Catalog: bare INF drivers signed by Microsoft (WHQL), without the vendor's programs. Intel's network, Wi-Fi and Bluetooth drivers are on the AMD, Intel, Qualcomm page - TechPowerUp mirrors Intel's own packages.
@@ -1078,7 +1074,7 @@ Tooltip: WinGet gives the current release; here the vendor's own catalog lists e
 - Tooltip: Which programs to list. Each is the newest file its maker publishes - an installer, a portable build, or both; nothing is installed. A portable zip or 7z is unpacked into the Portable folder of its program. The files of the Craft shelf are checked against the checksum file of their release.
 - Default: Boot media
 - Shown when: Vendor = 'Programs'
-- Options: Boot media; Utilities; Tests; Games; Craft
+- Options: Boot media; Utilities; IDEs; Tests; Games; Craft
 
 **Section** — a row of switches, one choice.
 - Tooltip: The section of TechPowerUp's catalog: drivers, tuning utilities, monitoring, benchmarks or video BIOS flashers. The product row below changes with it. NVIDIA drivers and the DLSS libraries stay on the NVIDIA tab.
@@ -1125,13 +1121,13 @@ Tooltip: WinGet gives the current release; here the vendor's own catalog lists e
 **Platform** — a row of switches, one choice.
 - Tooltip: Which build of the Blackmagic catalog to list. Windows ARM is the Snapdragon build.
 - Default: Windows
-- Shown when: Vendor = 'Blackmagic Design'
+- Shown when: Vendor = 'Blackmagic'
 - Options: Windows; Windows ARM; macOS; Linux
 
 **Product** — a row of switches, one choice.
 - Tooltip: The frequent Blackmagic products by name; 'Whole catalog' lists every product for the platform with the product in front of each version.
 - Default: Resolve Studio
-- Shown when: Vendor = 'Blackmagic Design'
+- Shown when: Vendor = 'Blackmagic'
 - Options: Resolve Studio; Resolve (free); Fusion Studio; Fusion; Blackmagic RAW; Desktop Video; Camera Setup; Whole catalog
 
 **Platform** — a row of switches, one choice.
@@ -1262,7 +1258,7 @@ Tooltip: WinGet gives the current release; here the vendor's own catalog lists e
 **Pick** — a row of preset buttons: a press fills the fields below.
 - Tooltip: Ticks version cards by rule instead of by hand. Latest stable: the newest final release, betas and Insider builds skipped. Portable: only the portable builds and zips stay in the list, press again for the installers. Golden: every starred card. Clear: nothing ticked.
 - Buttons:
-  - **Latest stable** — The newest final release; betas, previews and Insider builds are skipped. (shown when: Vendor = 'Windows (UUP dump)' / 'TechPowerUp' / 'Windows Update' / 'Intel Chipset' / 'NVIDIA' / 'Blackmagic Design' / 'Affinity')
+  - **Latest stable** — The newest final release; betas, previews and Insider builds are skipped. (shown when: Vendor = 'Windows (UUP dump)' / 'TechPowerUp' / 'Windows Update' / 'Intel Chipset' / 'NVIDIA' / 'Blackmagic' / 'Affinity')
   - **Portable** — Portable mode: the list keeps only the versions that have a portable build or zip, and a tick now means that file, the one behind the crimson archive icon. Ticks you already made move to the portable file of the same version. Press again for the installers. An empty list means the product has no portable build. (shown when: Vendor = 'TechPowerUp' / 'Programs')
   - **★ Golden** — Every starred card. NVIDIA: the drivers marked golden in config\vendor_nvidia.yaml. Windows: the newest build of each generation, 22H2, 24H2, 25H2 and so on, with its latest cumulative update; the rest of a generation is history. (shown when: Vendor = 'NVIDIA' / 'Windows (UUP dump)')
   - **Clear** — No card ticked.
@@ -1304,42 +1300,42 @@ Tooltip: WinGet gives the current release; here the vendor's own catalog lists e
 **First name** — text box.
 - Tooltip: Only for the free DaVinci Resolve: Blackmagic issues its link after this form. Sent straight to blackmagicdesign.com, nothing is kept here.
 - Default: empty
-- Shown when: Vendor = 'Blackmagic Design'; Product = 'Resolve (free)' / 'Whole catalog'
+- Shown when: Vendor = 'Blackmagic'; Product = 'Resolve (free)' / 'Whole catalog'
 
 **Last name** — text box.
 - Tooltip: Part of the Blackmagic form for the free Resolve.
 - Default: empty
-- Shown when: Vendor = 'Blackmagic Design'; Product = 'Resolve (free)' / 'Whole catalog'
+- Shown when: Vendor = 'Blackmagic'; Product = 'Resolve (free)' / 'Whole catalog'
 
 **E-mail** — text box.
 - Tooltip: Part of the Blackmagic form for the free Resolve. No confirmation letter is sent.
 - Default: empty
-- Shown when: Vendor = 'Blackmagic Design'; Product = 'Resolve (free)' / 'Whole catalog'
+- Shown when: Vendor = 'Blackmagic'; Product = 'Resolve (free)' / 'Whole catalog'
 
 **Phone** — text box.
 - Tooltip: Part of the Blackmagic form for the free Resolve.
 - Default: empty
-- Shown when: Vendor = 'Blackmagic Design'; Product = 'Resolve (free)' / 'Whole catalog'
+- Shown when: Vendor = 'Blackmagic'; Product = 'Resolve (free)' / 'Whole catalog'
 
 **Country code** — text box.
 - Tooltip: Two-letter code as the Blackmagic site uses it, for example us or de.
 - Default: empty
-- Shown when: Vendor = 'Blackmagic Design'; Product = 'Resolve (free)' / 'Whole catalog'
+- Shown when: Vendor = 'Blackmagic'; Product = 'Resolve (free)' / 'Whole catalog'
 
 **City** — text box.
 - Tooltip: Part of the Blackmagic form for the free Resolve.
 - Default: empty
-- Shown when: Vendor = 'Blackmagic Design'; Product = 'Resolve (free)' / 'Whole catalog'
+- Shown when: Vendor = 'Blackmagic'; Product = 'Resolve (free)' / 'Whole catalog'
 
 **Street** — text box.
 - Tooltip: Part of the Blackmagic form for the free Resolve.
 - Default: empty
-- Shown when: Vendor = 'Blackmagic Design'; Product = 'Resolve (free)' / 'Whole catalog'
+- Shown when: Vendor = 'Blackmagic'; Product = 'Resolve (free)' / 'Whole catalog'
 
 **State / region** — text box.
 - Tooltip: Part of the Blackmagic form for the free Resolve.
 - Default: empty
-- Shown when: Vendor = 'Blackmagic Design'; Product = 'Resolve (free)' / 'Whole catalog'
+- Shown when: Vendor = 'Blackmagic'; Product = 'Resolve (free)' / 'Whole catalog'
 
 #### Action buttons
 

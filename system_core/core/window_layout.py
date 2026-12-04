@@ -76,6 +76,7 @@ def page_choices(page: dict[str, Any]) -> list[dict[str, Any]]:
         if isinstance(choice, dict) and str(choice.get("id") or "").strip():
             rows.append({"id": str(choice["id"]).strip(), "title": str(choice.get("title") or choice["id"]),
                          "title_ru": str(choice.get("title_ru") or choice.get("title") or choice["id"]),
+                         "icon": str(choice.get("icon") or ""),
                          "about": str(choice.get("about") or ""), "about_ru": str(choice.get("about_ru") or ""),
                          "values": dict(choice.get("values") or {})})
     return rows

@@ -17,7 +17,7 @@ import yaml
 
 from system_core.core.ansi import strip_ansi
 from system_core.core.conpty import ConsoleProcess, ConsoleUnavailable, console_supported
-from system_core.core.jobs import JobContext, hidden_subprocess_kwargs, utf8_subprocess_env
+from system_core.core.jobs import JobContext, JobFailure, hidden_subprocess_kwargs, utf8_subprocess_env
 from system_core.core.live_line import Speed, frame_line
 from system_core.core.output_decode import decode_process_bytes, decode_process_output
 from system_core.core.process_tree import ProcessTree
@@ -1704,6 +1704,23 @@ def _installed_package_map(root: Path | None = None) -> dict[str, dict[str, str]
     return {option["value"].lower(): option for option in installed_package_options(root)}
 
 
+def package_inventory(root: Path) -> list[dict[str, str]]:
+    """One read of all installed packages and the versions WinGet can update."""
+    result = _run_winget_capture(["list", "--accept-source-agreements", "--disable-interactivity"], cwd=root, timeout=22.0)
+    if result.exit_code != 0:
+        raise RuntimeError(f"WinGet list returned {result.exit_code}")
+    answer = []
+    for row in _parse_winget_package_lines(result.lines):
+        package = row["value"]
+        if not PACKAGE_ID_PATTERN.fullmatch(package):
+            continue
+        version = row.get("version", "")
+        available = row.get("available", "")
+        status = "behind" if available else "current" if version and version[0].isdigit() and row.get("source") == "winget" else "unknown"
+        answer.append({"id": package, "version": version, "available": available, "status": status})
+    return answer
+
+
 def _installed_options_for_ids(root: Path | None, package_ids: Iterable[str]) -> list[dict[str, str]]:
     installed = _installed_package_map(root)
     result: list[dict[str, str]] = []
@@ -2204,140 +2221,11 @@ def _warn_already_installed_after_install(context: JobContext, packages: list[st
         context.log(f"{ANSI_YELLOW}[WARN]   - {package_id}{ANSI_RESET}")
 
 
-# Options the WinGet manifest never asks for, though the MSI supports them.
-# WinGet runs the installer with defaults, so a package can land half-configured:
-# PowerShell, for instance, arrives without its context menus and - worse -
-# without registration in Microsoft Update, so it never updates itself.
-#
-# The property names are read out of the package itself (tables Component and
-# InstallExecuteSequence), not guessed.
-POST_INSTALL_MSI_PROPERTIES: dict[str, tuple[str, ...]] = {
-    "microsoft.powershell": (
-        "ADD_EXPLORER_CONTEXT_MENU_OPENPOWERSHELL=1",
-        "ADD_FILE_CONTEXT_MENU_RUNPOWERSHELL=1",
-        "ADD_PATH=1",
-        "REGISTER_MANIFEST=1",
-        "USE_MU=1",
-        "ENABLE_MU=1",
-    ),
-}
-
-# Where the installer records the properties it was called with. Reading them
-# back keeps a deliberate choice - telemetry off, remoting on - from being
-# silently reset by our own pass.
-POST_INSTALL_KEEP: dict[str, tuple[tuple[str, str], ...]] = {
-    "microsoft.powershell": (
-        ("DisableTelemetry", "DISABLE_TELEMETRY=1"),
-        ("EnablePSRemoting", "ENABLE_PSREMOTING=1"),
-    ),
-}
-
-
-def _powershell_product_code() -> str:
-    """The MSI product code of the installed PowerShell 7, or `''`."""
-    if os.name != "nt":
-        return ""
-    try:
-        import winreg
-    except ImportError:
-        return ""
-    path = r"SOFTWARE\Microsoft\PowerShellCore\InstalledVersions"
-    try:
-        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, path) as root:
-            index = 0
-            while True:
-                try:
-                    name = winreg.EnumKey(root, index)
-                except OSError:
-                    return ""
-                index += 1
-                with winreg.OpenKey(root, name) as item:
-                    try:
-                        code, _ = winreg.QueryValueEx(item, "ProductCode")
-                    except FileNotFoundError:
-                        continue
-                    if code:
-                        return str(code)
-    except OSError:
-        return ""
-    return ""
-
-
-def _installer_properties_saved(package_id: str) -> dict[str, str]:
-    if package_id.strip().lower() != "microsoft.powershell" or os.name != "nt":
-        return {}
-    try:
-        import winreg
-    except ImportError:
-        return {}
-    saved: dict[str, str] = {}
-    try:
-        with winreg.OpenKey(
-            winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\PowerShellCore\InstallerProperties"
-        ) as key:
-            index = 0
-            while True:
-                try:
-                    name, value, _ = winreg.EnumValue(key, index)
-                except OSError:
-                    break
-                index += 1
-                saved[str(name)] = str(value)
-    except OSError:
-        return {}
-    return saved
-
-
-def _apply_post_install_options(context: JobContext, package_id: str) -> None:
-    """Turn on what WinGet left off, without reinstalling anything.
-
-    The package is already on disk and cached by Windows Installer, so the
-    options are applied by repairing the installed product: same files, new
-    properties. Failure here never fails the package - it was installed.
-    """
-    properties = POST_INSTALL_MSI_PROPERTIES.get(package_id.strip().lower())
-    if not properties:
-        return
-
-    product_code = _powershell_product_code()
-    if not product_code:
-        context.log(f"{ANSI_YELLOW}[WARN] {package_id}: product code not found, options left as WinGet set them.{ANSI_RESET}")
-        return
-
-    arguments = list(properties)
-    saved = _installer_properties_saved(package_id)
-    for registry_name, property_text in POST_INSTALL_KEEP.get(package_id.strip().lower(), ()):
-        if saved.get(registry_name) == "1":
-            arguments.append(property_text)
-
-    context.log(f"[INFO] Turning on what WinGet leaves off: {' '.join(arguments)}")
-    command = [
-        "msiexec.exe",
-        "/i",
-        product_code,
-        "/quiet",
-        "/norestart",
-        "REINSTALL=ALL",
-        "REINSTALLMODE=amus",
-        *arguments,
-    ]
-    try:
-        completed = subprocess.run(  # noqa: S603 - fixed command, no shell
-            command,
-            capture_output=True,
-            **hidden_subprocess_kwargs(),
-        )
-    except OSError as error:
-        context.log(f"{ANSI_YELLOW}[WARN] Could not run msiexec: {error}{ANSI_RESET}")
-        return
-
-    if completed.returncode in (0, 3010):
-        context.log("[OK] Context menus, event log manifest and Microsoft Update are on.")
-        return
-    if completed.returncode == 1223:
-        context.log(f"{ANSI_YELLOW}[WARN] Elevation refused - options left as WinGet set them.{ANSI_RESET}")
-        return
-    context.log(f"{ANSI_YELLOW}[WARN] msiexec exit code {completed.returncode}; options may be incomplete.{ANSI_RESET}")
+def _python_side_by_side_switches(package_id: str) -> list[str]:
+    # WinGet appends --custom after the manifest's PrependPath=1.
+    if package_id.lower() in {"python.python.3.13", "python.python.3.14"}:
+        return ["--custom", "PrependPath=0 AppendPath=0"]
+    return []
 
 
 def _install_package(context: JobContext, package_id: str) -> int:
@@ -2353,6 +2241,7 @@ def _install_package(context: JobContext, package_id: str) -> int:
             "--accept-package-agreements",
             "--accept-source-agreements",
             "--no-upgrade",
+            *_python_side_by_side_switches(package_id),
         ],
         check=False,
     ).exit_code
@@ -2550,6 +2439,7 @@ def _update_package_action_result(context: JobContext, package_id: str) -> Packa
             "--include-unknown",
             "--accept-package-agreements",
             "--accept-source-agreements",
+            *_python_side_by_side_switches(package_id),
         ],
         check=False,
     ).exit_code
@@ -2673,14 +2563,10 @@ def _run_package_batch(context: JobContext, action: str, packages: list[str]) ->
                         action_result = PackageActionResult(exit_code, "installed" if exit_code == 0 else "failed")
                     exit_code = action_result.exit_code
                     _settle_after_app_installer_change(context, package_id, exit_code)
-                    if exit_code == 0:
-                        _apply_post_install_options(context, package_id)
                 elif action == "update":
                     action_result = _update_package_action_result(context, package_id)
                     exit_code = action_result.exit_code
                     _settle_after_app_installer_change(context, package_id, exit_code)
-                    if exit_code == 0:
-                        _apply_post_install_options(context, package_id)
                 elif action == "pin":
                     exit_code = _pin_package(context, package_id)
                     action_result = PackageActionResult(exit_code, "ok" if exit_code == 0 else "failed")
@@ -2743,9 +2629,10 @@ def _run_package_batch(context: JobContext, action: str, packages: list[str]) ->
             "failed": failed,
             "already_installed": already_installed,
         }
-        _write_action_summary(context, summary)
+        summary_paths = _write_action_summary(context, summary)
         names = ", ".join(str(item["package"]) for item in failed[:8])
-        raise RuntimeError(f"{len(failed)} package(s) failed: {names}")
+        raise JobFailure(f"{len(failed)} package(s) failed: {names}",
+                         {"action": action, "results": results, "summary": summary_paths})
 
     _warn_already_installed_after_install(context, already_installed)
     summary = {
@@ -2761,7 +2648,7 @@ def _run_package_batch(context: JobContext, action: str, packages: list[str]) ->
         "already_installed": already_installed,
     }
     summary_paths = _write_action_summary(context, summary)
-    return {"action": action, "packages": packages, "failed": failed, "summary": summary_paths}
+    return {"action": action, "packages": packages, "results": results, "failed": failed, "summary": summary_paths}
 
 
 def run_selected_packages(context: JobContext) -> dict[str, object]:

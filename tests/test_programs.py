@@ -146,9 +146,9 @@ class TheFile(unittest.TestCase):
         self.shelves = programs.read_shelves(yaml.safe_load(self.path.read_text(encoding="utf-8")))
 
     def test_every_program_names_its_files_in_a_way_the_provider_knows(self) -> None:
-        self.assertEqual(sorted(self.shelves), ["carrier", "craft", "games", "tests", "utilities"])
+        self.assertEqual(sorted(self.shelves), ["carrier", "craft", "games", "ide", "tests", "utilities"])
         listed = [program for shelf in self.shelves.values() for program in shelf]
-        self.assertEqual(len(listed), 50)
+        self.assertEqual(len(listed), 57)
         self.assertEqual(len({program.key for program in listed}), len(listed))
         for program in listed:
             self.assertTrue(program.block[0] and program.block[1], program.key)
@@ -361,8 +361,8 @@ class TheList(unittest.TestCase):
         made = ProgramsProvider(ROOT / "config" / "programs.yaml", releases=lambda repo: self.fail("a release was read"),
                                 winget=lambda *args: self.fail("WinGet was called"), show=lambda package: self.fail("WinGet was asked"),
                                 text=lambda url: self.fail("a checksum file was read"))
-        self.assertEqual(made.products("Windows"), ["carrier", "utilities", "tests", "games", "craft"])
-        self.assertEqual(sum(len(made.builds(shelf, "Windows")) for shelf in made.products("Windows")), 50)
+        self.assertEqual(made.products("Windows"), ["carrier", "ide", "utilities", "tests", "games", "craft"])
+        self.assertEqual(sum(len(made.builds(shelf, "Windows")) for shelf in made.products("Windows")), 57)
         self.assertEqual(made.builds("carrier", "Mac OS X"), [])
 
     def test_the_file_is_read_again_when_it_changes(self) -> None:

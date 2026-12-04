@@ -29,6 +29,7 @@ Resolve-GithubDownload, Save-WingetDownload).
 """
 from __future__ import annotations
 
+import json
 import re
 import shutil
 from collections.abc import Callable
@@ -44,7 +45,7 @@ from system_core.vendors import PLATFORM_WINDOWS, BuildSource, VendorBuild
 PREFIX = "prg:"
 INSTALLER = "installer"
 PORTABLE = "portable"
-WAYS = ("github", "url", "winget")
+WAYS = ("github", "url", "winget", "herdr")
 FILE_SUFFIXES = (".exe", ".msi", ".msix", ".msixbundle", ".appx", ".appxbundle", ".zip", ".7z")
 
 SUMS_SAID_BY = "the checksum file of the release"
@@ -93,11 +94,13 @@ def read_shelves(data: Any) -> dict[str, list[Program]]:
                         continue
                     source = {str(field): str(value) for field, value in dict(source).items()}
                     way = source.get("source", "")
-                    needs = {"github": ("repo", "asset"), "url": ("url",), "winget": ("id",)}.get(way)
+                    needs = {"github": ("repo", "asset"), "url": ("url",), "winget": ("id",), "herdr": ("component",)}.get(way)
                     if needs is None or not all(source.get(field) for field in needs):
                         raise ValueError(f"programs.yaml: {key}.{kind} - a source is one of {', '.join(WAYS)} with its fields, got {source!r}")
                     if way == "github":
                         re.compile(source["asset"])
+                    if way == "herdr" and source["component"] not in ("app", "core"):
+                        raise ValueError(f"programs.yaml: {key}.{kind} - unknown Herdr component")
                     if "sums" in source:
                         # Only a release has a checksum file beside its files.
                         if way != "github" or not source["sums"]:
@@ -259,6 +262,22 @@ class ProgramsProvider:
             return None
         return program, kind
 
+    def herdr_asset(self, component: str) -> tuple[str, str]:
+        """The Windows x64 archive and digest served in Herdr's own release manifest."""
+        root = f"https://releases.herdr.dev/{component}/"
+        try:
+            manifest = json.loads(self._text(root + "latest.json"))
+            version = manifest["version"]
+            windows = manifest["targets"]["windows-x86_64"]
+            url, digest = windows["url"], windows["sha256"]
+            if not re.fullmatch(r"\d+(?:\.\d+)+", version) or not re.fullmatch(r"[a-fA-F0-9]{64}", digest):
+                raise ValueError
+            if url != root + version + ("/herdr-app-windows-x86_64.tar.gz" if component == "app" else "/herdr-core-windows-x86_64.zip"):
+                raise ValueError
+        except (KeyError, TypeError, ValueError) as exc:
+            raise RuntimeError(f"Herdr publishing metadata does not name a verified Windows archive for {component}") from exc
+        return url, digest
+
     def sources(self, build: VendorBuild) -> list[BuildSource]:
         parsed = self._parse(build.download_id)
         if parsed is None:
@@ -288,6 +307,18 @@ class ProgramsProvider:
         if way == "url":
             return [BuildSource(host=Request(source["url"]).host or "the maker's site", name=source.get("name", ""), folder=folder,
                                 link=lambda: (source["url"], ""))]
+        if way == "herdr":
+            asset: tuple[str, str] | None = None
+
+            def read_asset() -> tuple[str, str]:
+                nonlocal asset
+                if asset is None:
+                    asset = self.herdr_asset(source["component"])
+                return asset
+
+            return [BuildSource(host="releases.herdr.dev", name="", folder=folder,
+                                link=lambda: (read_asset()[0], ""), checksum=lambda _name: read_asset()[1],
+                                said_by="Herdr release manifest")]
         return [BuildSource(host="winget", name="", folder=folder, link=lambda: (self.resolve_link(build), ""),
                             fetch=lambda context, into: self._winget(context, source["id"], source.get("type", ""), into))]
 
@@ -318,6 +349,8 @@ class ProgramsProvider:
             return self.release_file(source["repo"], source["asset"])[1]
         if source["source"] == "url":
             return source["url"]
+        if source["source"] == "herdr":
+            return self.herdr_asset(source["component"])[0]
         if self._show is None:
             from system_core.services.winget_service import _winget_show_output
 

@@ -111,6 +111,18 @@ public sealed class Values
 
     public bool IsChanged(Field field) => Get(field) != DefaultOf(field);
 
+    public void ClearCompletedPackages(IReadOnlySet<string> completed)
+    {
+        foreach (var field in _known.Values.ToArray())
+        {
+            if (!IsList(field) || !field.Id.StartsWith("packages_", StringComparison.Ordinal)) continue;
+            var before = Get(field);
+            var after = string.Join(ListSeparator, before.Split(ListSeparator, StringSplitOptions.RemoveEmptyEntries)
+                .Where(id => !completed.Contains(id)));
+            if (after != before) Choose(field, after);
+        }
+    }
+
     /// <summary>The person sets a field.</summary>
     public void Set(Field field, string value)
     {

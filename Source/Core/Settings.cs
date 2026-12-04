@@ -23,6 +23,7 @@ public sealed class Settings
 
     public double Width { get; set; }
     public double Height { get; set; }
+    public bool CompactNavigation { get; set; }
 
     /// <summary>The fonts of the window and of the terminal by the names of their families; "" - JetBrains Mono, which the program ships.</summary>
     public string UiFont { get; set; } = "";

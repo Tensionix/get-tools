@@ -406,10 +406,18 @@ def check_msvc_runtimes(context: JobContext) -> dict[str, object]:
                 verdict = "installed (WinGet manifest is frozen, not comparable)"
             elif not offered:
                 verdict = "installed, WinGet did not answer"
-            elif current == offered:
-                verdict = "up to date"
             else:
-                verdict = f"differs from WinGet ({offered})"
+                try:
+                    installed_version = tuple(map(int, normalize_runtime_version(current).split(".")))
+                    available_version = tuple(map(int, normalize_runtime_version(offered).split(".")))
+                    if installed_version == available_version:
+                        verdict = "up to date"
+                    elif installed_version < available_version:
+                        verdict = f"update available ({offered})"
+                    else:
+                        verdict = "installed version is newer than WinGet"
+                except ValueError:
+                    verdict = "installed, version could not be compared"
             context.log(f"  {label:<8}{arch:<6}{current or '-':<18}{offered or '-':<18}{verdict}")
             rows.append({"family": label, "arch": arch, "installed": current, "winget": offered, "verdict": verdict})
 

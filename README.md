@@ -8,15 +8,14 @@
   <a href="https://github.com/Tensionix/get-tools/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/Tensionix/get-tools?style=flat-square&color=5fd08a&logo=apache&logoColor=white&cacheSeconds=3600"></a>
 </p>
 
-**Version 4.0.1** · 2026-12-04 · 75.0 MB
+**Version 4.0.1** · 2026-12-04 · 139.5 MB
 
-- [Direct download](https://dl.audion.dev/get-tools/4.0.1/Audion_Get_Tools_v4.0.1.zip) — unmetered, no rate limits
+- [Direct download](https://audion.dev/get/get-tools/4.0.1/Audion_Get_Tools_v4.0.1_Full.zip) — unmetered, no rate limits
 - [Project page](https://audion.dev/downloads/get-tools) — every version and how to install
-- [GitHub release](https://github.com/Tensionix/get-tools/releases/tag/v4.0.1)
 
 <p align="center"><img src="docs/screenshot.png" alt="The program window" width="560"></p>
 
-`SHA-256: 8a7bb6941bb985619eb700cb96e3abba1be882964b6d3e305681628bb0b90a4e`
+`SHA-256: 30a298bf3ef2ef59e8ceef1502024c225c5b1bcb2bec889bcdc134d988061775`
 
 ---
 
@@ -110,6 +109,8 @@ extra checkbox. `Update WinGet` updates the manager itself.
 
 ### Download without installing: installer or portable, fresh from the authors
 
+If WinGet cannot install or update an app, check your connection and whether it can reach the publisher's server. Some sources may be reachable from your network through a VPN. Download the official installer from the package card or the publisher's page to install or update the app manually.
+
 Every card carries three small buttons, and that is half the point of the
 program. The green arrow downloads the installer into `Downloads` of the
 download folder without running it. The crimson box downloads the zip or
@@ -138,13 +139,11 @@ blocks so that next time it is a card.
 
 ### AI Package Planner
 
-Describe the task in words, "a video editor's workstation with Resolve and
-FFmpeg", and an LLM (OpenAI or Gemini) proposes packages. Every candidate is
-checked through `winget search`, only exact IDs make it into the plan, and only
-those you tick get installed. Keys and models live on the `Models` tab,
-instruction templates are pinned and reused. Installation goes the usual
-protected way; the LLM runs nothing. More:
-[user guide](docs/USER_GUIDE_EN.md#ai-package-planner).
+Open **WinGet → AI** to describe a task and choose OpenAI or Gemini. Keys, models
+and reusable instruction templates are part of the plan form. Review the WinGet
+IDs before choosing an action. Use the agent skill to review the plan in chat,
+with a configured API key or with the agent doing the package selection directly.
+[User guide](docs/USER_GUIDE_EN.md#ai-package-planner) · [Agent skill](SKILL.md).
 
 ### Vendor Downloads
 

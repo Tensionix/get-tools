@@ -1,0 +1,300 @@
+<main id="audion-get-tools-planner" aria-label="Audion Get Tools">
+  <div class="agt-heading">
+    <h1>Программы Windows</h1>
+    <p class="text-small text-muted">Audion Get Tools · WinGet</p>
+  </div>
+  <nav class="nav nav-pills viz-row" role="tablist" aria-label="Программы">
+    <button class="nav-link active" id="agt-request-tab" role="tab" type="button" aria-controls="agt-request" aria-selected="true">Запрос</button>
+    <button class="nav-link" id="agt-plan-tab" role="tab" type="button" aria-controls="agt-plan" aria-selected="false">План</button>
+    <button class="nav-link" id="agt-docs-tab" role="tab" type="button" aria-controls="agt-docs" aria-selected="false">Документы</button>
+  </nav>
+
+  <section id="agt-request" role="tabpanel" aria-labelledby="agt-request-tab">
+    <form id="agt-form" class="agt-stack">
+      <label class="form-label">Что сделать
+        <textarea class="form-control" id="agt-task" rows="3" required placeholder="Например, подбери программу для просмотра RAW"></textarea>
+      </label>
+      <div class="viz-row" aria-label="Примеры команд">
+        <button class="btn" data-agt-task="Скачай последний DaVinci Resolve Studio" type="button">Скачать Resolve Studio</button>
+        <button class="btn" data-agt-task="Обнови все приложения через WinGet" type="button">Обновить всё через WinGet</button>
+      </div>
+      <details class="agt-stack" id="agt-api-settings">
+        <summary>Провайдер для подбора</summary>
+        <div class="viz-controls">
+        <label class="form-label">Кто составляет план
+          <select class="form-select" id="agt-provider">
+            <option value="agent">Агент в чате</option>
+            <option value="openai">OpenAI через Get Tools</option>
+            <option value="gemini">Gemini через Get Tools</option>
+          </select>
+        </label>
+        <label class="form-label" id="agt-model-field" hidden>Модель API
+          <input class="form-control" id="agt-model" type="text" placeholder="По настройкам Get Tools">
+        </label>
+        </div>
+        <p class="text-small text-muted" id="agt-provider-detail"></p>
+        <div class="agt-stack" id="agt-context" hidden>
+        <label class="form-check"><input class="form-check-input" type="checkbox" id="agt-installed"><span class="form-check-label">Передать в API список установленных WinGet ID</span></label>
+        <label class="form-check"><input class="form-check-input" type="checkbox" id="agt-catalog"><span class="form-check-label">Передать в API сводку каталога Get Tools</span></label>
+        </div>
+      </details>
+      <div class="viz-row">
+        <button class="btn btn-primary" id="agt-send-request" type="button"><i data-lucide="arrow-right" aria-hidden="true"></i> Передать агенту</button>
+        <button class="btn" id="agt-copy-request" type="button">Копировать запрос</button>
+        <span class="text-small" id="agt-request-status" aria-live="polite"></span>
+      </div>
+    </form>
+  </section>
+
+  <section id="agt-plan" role="tabpanel" aria-labelledby="agt-plan-tab" hidden>
+    <p id="agt-no-plan">Здесь появятся пакеты, когда агент соберёт план.</p>
+    <div id="agt-plan-review" class="agt-stack" hidden>
+      <div class="agt-heading">
+        <h2 id="agt-review-title"></h2>
+        <p class="text-small text-muted" id="agt-review-meta"></p>
+      </div>
+      <ul class="agt-list" id="agt-packages" aria-label="Пакеты в плане"></ul>
+      <div class="viz-controls">
+        <label class="form-label">Действие
+          <select class="form-select" id="agt-action">
+            <option value="check">Проверить наличие</option>
+            <option value="install">Установить отсутствующие</option>
+            <option value="update">Обновить установленные</option>
+            <option value="download">Скачать установщики</option>
+            <option value="archive">Скачать портативные сборки</option>
+          </select>
+        </label>
+        <label class="form-label" id="agt-target-field" hidden>Папка загрузки
+          <input class="form-control" id="agt-target" type="text" placeholder="По настройкам Get Tools">
+        </label>
+      </div>
+      <p class="text-small" id="agt-count" aria-live="polite"></p>
+      <div class="viz-row">
+        <button class="btn btn-primary" id="agt-send-selection" type="button" disabled><i data-lucide="arrow-right" aria-hidden="true"></i> Передать выбор агенту</button>
+        <button class="btn" id="agt-copy-selection" type="button" disabled>Копировать выбор</button>
+        <span class="text-small" id="agt-review-status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="agt-docs" role="tabpanel" aria-labelledby="agt-docs-tab" hidden>
+    <div class="agt-stack" id="agt-paths"></div>
+    <p class="text-small" id="agt-docs-status" aria-live="polite"></p>
+  </section>
+</main>
+
+<style>
+  #audion-get-tools-planner { display: grid; gap: calc(var(--font-size-base) * 1.15); }
+  #audion-get-tools-planner [hidden] { display: none !important; }
+  #audion-get-tools-planner .agt-heading, #audion-get-tools-planner .agt-stack { display: grid; gap: calc(var(--font-size-base) * .75); }
+  #audion-get-tools-planner .agt-heading { gap: calc(var(--font-size-base) * .35); padding-inline-end: calc(var(--font-size-base) * 6.5); }
+  #audion-get-tools-planner .agt-stack > * { min-width: 0; }
+  #audion-get-tools-planner details > * + * { margin-block-start: calc(var(--font-size-base) * .75); }
+  #audion-get-tools-planner .agt-list { list-style: none; margin: 0; padding: 0; }
+  #audion-get-tools-planner .agt-list li { padding-block: calc(var(--font-size-base) * .62); border-block-end: 1px solid var(--border); }
+  #audion-get-tools-planner .agt-package-info, #audion-get-tools-planner .agt-path-info { display: grid; gap: calc(var(--font-size-base) * .2); min-width: 0; overflow-wrap: anywhere; }
+  #audion-get-tools-planner .agt-path-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--font-size-base) * .5); }
+  #audion-get-tools-planner .agt-path-row + .agt-path-row { padding-block-start: calc(var(--font-size-base) * .7); border-block-start: 1px solid var(--border); }
+  #audion-get-tools-planner .agt-copy-text { overflow-wrap: anywhere; white-space: pre-wrap; }
+</style>
+
+<script type="application/json" id="agt-data">__AUDION_GET_TOOLS_DATA__</script>
+<script>
+(() => {
+  const root = document.getElementById("audion-get-tools-planner");
+  const get = id => root.querySelector(`#agt-${id}`);
+  const config = JSON.parse(document.getElementById("agt-data").textContent);
+  const skillFile = `${config.root}\\SKILL.md`;
+  const providerName = { agent: "Агент в чате", openai: "OpenAI", gemini: "Gemini" };
+  const providerHelp = {
+    agent: "Агент подберёт варианты. Get Tools сверит точные ID в WinGet.",
+    openai: "Запрос передаётся в OpenAI с API-ключом, уже настроенным в Get Tools.",
+    gemini: "Запрос передаётся в Gemini с API-ключом, уже настроенным в Get Tools."
+  };
+  const selectedIds = () => [...root.querySelectorAll("#agt-packages input:checked")].map(input => input.value);
+  const action = get("action");
+  const inputIds = ["provider", "installed", "catalog", "action"];
+
+  function remember() {
+    const privateContent = { provider: get("provider").value, installed: get("installed").checked,
+      catalog: get("catalog").checked, action: action.value, ids: selectedIds(), apiOpen: get("api-settings").open };
+    Promise.resolve(window.openai?.setWidgetState?.({ modelContent: null, privateContent })).catch(() => {});
+  }
+
+  function applyState(state) {
+    const saved = state?.privateContent;
+    if (!saved) return;
+    if (Object.hasOwn(providerName, saved.provider)) get("provider").value = saved.provider;
+    get("installed").checked = saved.installed === true;
+    get("catalog").checked = saved.catalog === true;
+    get("api-settings").open = saved.apiOpen === true || get("provider").value !== "agent";
+    if ([...action.options].some(option => option.value === saved.action)) action.value = saved.action;
+    const ids = Array.isArray(saved.ids) ? saved.ids : [];
+    root.querySelectorAll("#agt-packages input").forEach(input => { input.checked = ids.includes(input.value); });
+    update();
+  }
+
+  function update() {
+    const provider = get("provider").value;
+    get("provider-detail").textContent = providerHelp[provider];
+    get("model-field").hidden = provider === "agent";
+    get("context").hidden = provider === "agent";
+    get("target-field").hidden = !["download", "archive"].includes(action.value);
+    const count = selectedIds().length;
+    get("count").textContent = `Выбрано пакетов — ${count}`;
+    get("send-selection").disabled = count === 0 || config.example;
+    get("copy-selection").disabled = count === 0;
+  }
+
+  async function copy(value, status) {
+    try {
+      await navigator.clipboard.writeText(value);
+      status.textContent = "Скопировано";
+    } catch {
+      const field = document.createElement("textarea");
+      field.className = "form-control agt-copy-text";
+      field.setAttribute("aria-label", "Текст для копирования");
+      field.readOnly = true;
+      field.value = value;
+      status.replaceChildren(field);
+      field.focus();
+      field.select();
+    }
+  }
+
+  async function send(title, prompt, status) {
+    if (!window.openai?.sendFollowUpMessage) {
+      await copy(prompt, status);
+      return;
+    }
+    try {
+      await window.openai.sendFollowUpMessage({ title, prompt });
+    } catch {
+      await copy(prompt, status);
+    }
+  }
+
+  function requestPrompt() {
+    if (!get("form").reportValidity()) return "";
+    const task = get("task").value.trim();
+    if (!task) {
+      get("request-status").textContent = "Опиши задачу подбора.";
+      get("task").focus();
+      return "";
+    }
+    const provider = get("provider").value;
+    const values = { task, provider };
+    if (provider !== "agent") {
+      const model = get("model").value.trim();
+      if (model) values.model = model;
+      values.includeInstalled = get("installed").checked;
+      values.includeCatalog = get("catalog").checked;
+    }
+    return `Выполни мою задачу в Audion Get Tools по скиллу ${skillFile}. Используй параметры провайдера, только если нужен подбор пакетов.\n\n${JSON.stringify(values, null, 2)}`;
+  }
+
+  function selectionPrompt() {
+    const ids = selectedIds();
+    if (config.example) return `Пример выбора WinGet ID: ${ids.join(", ")}`;
+    const selection = { action: action.value, ids };
+    if (!get("target-field").hidden && get("target").value.trim()) selection.target = get("target").value.trim();
+    return `Прочитай ${skillFile}. Выполни выбранное мной действие Get Tools по плану ${config.reviewPath}. Проверь точные ID и сообщи результаты по пакетам.\n\n${JSON.stringify(selection, null, 2)}`;
+  }
+
+  function showPlan() {
+    if (!config.plan) return;
+    get("no-plan").hidden = true;
+    get("plan-review").hidden = false;
+    get("review-title").textContent = config.example ? "Пример проверенного плана" : config.plan.task;
+    get("review-meta").textContent = [providerName[config.plan.provider], config.plan.model, "Источник winget"].filter(Boolean).join(" · ");
+    for (const row of config.plan.packages) {
+      const item = document.createElement("li");
+      const verified = row.status === "verified";
+      const label = document.createElement(verified ? "label" : "div");
+      if (verified) {
+        label.className = "form-check";
+        const check = document.createElement("input");
+        check.className = "form-check-input";
+        check.type = "checkbox";
+        check.value = row.id;
+        check.addEventListener("change", () => { update(); remember(); });
+        label.append(check);
+      }
+      const details = document.createElement("span");
+      details.className = "agt-package-info";
+      const name = document.createElement("span");
+      name.textContent = row.name;
+      const meta = document.createElement("span");
+      meta.className = "text-small text-muted";
+      const state = verified ? "ID подтверждён" : row.status === "needs_id" ? "Требуется выбор ID" : "ID не подтверждён";
+      meta.textContent = [row.id, row.version, state, ...(row.candidates || [])].filter(Boolean).join(" · ");
+      details.append(name, meta);
+      label.append(details);
+      item.append(label);
+      get("packages").append(item);
+    }
+  }
+
+  function addPath(label, path) {
+    const row = document.createElement("div");
+    row.className = "agt-path-row";
+    const info = document.createElement("div");
+    info.className = "agt-path-info";
+    const name = document.createElement("span");
+    name.textContent = label;
+    const code = document.createElement("code");
+    code.textContent = path;
+    const button = document.createElement("button");
+    button.className = "btn";
+    button.type = "button";
+    const copyLabel = path.startsWith("https://") ? "Копировать ссылку" : "Копировать путь";
+    button.textContent = copyLabel;
+    button.setAttribute("aria-label", `${copyLabel} · ${label}`);
+    button.addEventListener("click", () => copy(path, get("docs-status")));
+    info.append(name, code);
+    row.append(info, button);
+    get("paths").append(row);
+  }
+
+  addPath("Audion Get Tools · скилл", skillFile);
+  addPath("Audion Get Tools · руководство", `${config.root}\\docs\\USER_GUIDE_RU.md`);
+  addPath("Audion Dev Manager · руководство", `${config.relatedProjects[0]}\\Docs\\USER_GUIDE_RU.md`);
+  addPath("Audion System Manager · руководство", `${config.relatedProjects[1]}\\docs\\USER_GUIDE_RU.md`);
+  if (config.reviewPath && !config.example) addPath("JSON плана", config.reviewPath);
+  if (Array.isArray(config.plan?.references)) {
+    for (const source of config.plan.references) {
+      if (typeof source?.label === "string" && typeof source.url === "string" && source.url.startsWith("https://")) {
+        addPath(source.label, source.url);
+      }
+    }
+  }
+  showPlan();
+  if (!config.example && config.plan) {
+    get("request-tab").classList.remove("active");
+    get("request-tab").setAttribute("aria-selected", "false");
+    get("request").hidden = true;
+    get("plan-tab").classList.add("active");
+    get("plan-tab").setAttribute("aria-selected", "true");
+    get("plan").hidden = false;
+  }
+  update();
+  root.querySelectorAll("[data-agt-task]").forEach(button => button.addEventListener("click", () => {
+    get("task").value = button.dataset.agtTask;
+    get("request-status").textContent = "";
+    get("task").focus();
+  }));
+  applyState(window.openai?.widgetState);
+  window.addEventListener("openai:set_globals", event => applyState(event.detail?.globals?.widgetState));
+  inputIds.forEach(id => get(id).addEventListener("change", () => { update(); remember(); }));
+  get("send-request").addEventListener("click", () => {
+    const prompt = requestPrompt();
+    if (prompt) send("Отправить запрос в Get Tools", prompt, get("request-status"));
+  });
+  get("copy-request").addEventListener("click", () => {
+    const prompt = requestPrompt();
+    if (prompt) copy(prompt, get("request-status"));
+  });
+  get("copy-selection").addEventListener("click", () => copy(selectionPrompt(), get("review-status")));
+  get("send-selection").addEventListener("click", () => send(action.selectedOptions[0].textContent, selectionPrompt(), get("review-status")));
+})();
+</script>

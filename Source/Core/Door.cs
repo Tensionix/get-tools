@@ -223,6 +223,22 @@ public static class Door
 
     static int _asked;
 
+    public sealed record PackageState(string Id, string Version, string Available, string Status);
+
+    public static async Task<IReadOnlyList<PackageState>?> Packages()
+    {
+        var reply = await Call(new[] { "packages" }, 29_000);
+        if (!reply.Ok) return null;
+        try
+        {
+            using var doc = JsonDocument.Parse(LastJson(reply.Out));
+            return JsonSerializer.Deserialize<List<PackageState>>(doc.RootElement.GetProperty("packages"),
+                new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        }
+        catch (JsonException) { return null; }
+        catch (KeyNotFoundException) { return null; }
+    }
+
     /// <summary>
     /// The list of a field, asked of its provider with the values of the form and the folders of
     /// the page - a list that shows what lies in the source looks where the run will read; the

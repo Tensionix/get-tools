@@ -48,6 +48,7 @@ public sealed class Form
 
     /// <summary>Kinds of field met while building that the form cannot draw.</summary>
     public HashSet<string> Unknown { get; } = new();
+    public Func<string, Door.PackageState?>? PackageState { get; init; }
 
     public Form(Values values, Action rebuild)
     {
@@ -1026,11 +1027,25 @@ public sealed class Form
             // The card: its rim and its ground in the tone the door names, the tick and the name,
             // and at the right the small buttons of a package - outside the tick, so a press on
             // one of them never changes the choice.
-            var inside = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto") };
+            var inside = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto") };
             inside.Children.Add(tick);
+            if (!versions && field.Id.StartsWith("packages_", StringComparison.Ordinal) && PackageState?.Invoke(option.Key) is { } package)
+            {
+                var dot = new Avalonia.Controls.Shapes.Ellipse
+                {
+                    Width = 7, Height = 7, Margin = new Thickness(5, 0), VerticalAlignment = VerticalAlignment.Center,
+                    Fill = package.Status switch { "current" => Brush.Parse("#4fb36a"), "behind" => Brush.Parse("#c98a3e"), _ => Brushes.Gray },
+                };
+                var message = package.Status == "behind" ? Lang.F("Установлено {0}. Доступно {1}.", package.Version, package.Available)
+                    : Lang.F("Установлено {0}.", package.Version.Length > 0 ? package.Version : Lang.T("версия неизвестна"));
+                ToolTip.SetTip(dot, message);
+                Avalonia.Automation.AutomationProperties.SetHelpText(tick, message);
+                Grid.SetColumn(dot, 1);
+                inside.Children.Add(dot);
+            }
             if ((versions ? VersionButtons(field, option, namesFiles) : CardButtons(option)) is { } small)
             {
-                Grid.SetColumn(small, 1);
+                Grid.SetColumn(small, 2);
                 inside.Children.Add(small);
             }
             var card = new Border { Classes = { "ptile" }, Child = inside, BorderBrush = look.Rim, Background = look.Wash };
