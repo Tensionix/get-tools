@@ -3,7 +3,7 @@
         xmlns:views="using:AudionGetTools.Views"
         x:Class="AudionGetTools.MainWindow"
         Title="Audion Get Tools"
-        Width="1500" Height="820" MinWidth="1080" MinHeight="550"
+        Width="1280" Height="720" MinWidth="1280" MinHeight="720"
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource AppBg}"
         Foreground="{DynamicResource TextMain}"
@@ -27,8 +27,8 @@
         <TextBlock Text="AUDION GET TOOLS" FontSize="15" FontWeight="Bold" VerticalAlignment="Center"/>
         <TextBlock x:Name="VersionText" Classes="caption"/>
       </StackPanel>
+      <WrapPanel Grid.Column="1" x:Name="ServiceRow" HorizontalAlignment="Right" VerticalAlignment="Center" LineSpacing="4" Margin="8,0"/>
       <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-        <StackPanel x:Name="ServiceRow" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0"/>
         <ToggleButton x:Name="LangRu" Classes="switch" Content="RU" Margin="0,0,4,0" ToolTip.Tip="Язык окна: русский."/>
         <ToggleButton x:Name="LangEn" Classes="switch" Content="EN" Margin="0,0,8,0" ToolTip.Tip="Язык окна: английский."/>
         <ToggleButton x:Name="ThemeButton" Classes="switch icon" Margin="0" ToolTip.Tip="Тема: Audion Code Dark (по умолчанию), Audion Vault Dark, Audion Dark или Audion Light.">
@@ -150,7 +150,7 @@
           <Grid RowDefinitions="Auto,Auto,*,Auto,Auto">
             <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,6">
               <TextBlock Grid.Column="0" Classes="cardtitle" Text="ТЕРМИНАЛ" VerticalAlignment="Center"/>
-              <StackPanel Grid.Column="2" Orientation="Horizontal">
+              <WrapPanel Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Right" LineSpacing="4" Margin="6,0,0,0">
                 <Button x:Name="LogsButton" Classes="small" Margin="0,0,4,0" ToolTip.Tip="Открыть папку logs: журнал каждой операции.">
                   <StackPanel Orientation="Horizontal" Spacing="6">
                     <Path Classes="icon" Tag="file-text"/>
@@ -166,7 +166,7 @@
                 <Button x:Name="WideLogButton" Classes="tool" Margin="0" ToolTip.Tip="Развернуть терминал на всё окно и вернуть обратно.">
                   <Path Classes="icon" Tag="maximize-2"/>
                 </Button>
-              </StackPanel>
+              </WrapPanel>
             </Grid>
 
             <!-- The last run on one line: what ran, how long, how it ended - a name and its value, side by side. -->

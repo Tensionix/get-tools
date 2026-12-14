@@ -445,7 +445,7 @@ public partial class MainWindow
     {
         if (_runner.Running || _asking) { SetStatus("Идёт операция: перезапустить окно с правами можно, когда она закончится."); return; }
         if (SystemInfo.ElevatedStart() is not { } start) return;
-        SaveWindow();
+        _settings.Save();
         // The window that comes must find no other window of this folder.
         OneWindow.Release();
         try
@@ -484,7 +484,7 @@ public partial class MainWindow
             Door.AskToStop();
             _runner.StopForClose();
         }
-        SaveWindow();
+        _settings.Save();
         KeepCommand();
         if (!_runner.Running) Paths.DropSession();
     }

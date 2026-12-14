@@ -48,12 +48,10 @@ public partial class MainWindow : Window
         Lang.Set(_settings.LanguageInUse);
         if (Application.Current is { } app) app.RequestedThemeVariant = App.Variant(_settings.Look);
         InitializeComponent();
-        if (_settings.Width >= MinWidth && _settings.Height >= MinHeight)
-        {
-            Width = _settings.Width;
-            Height = _settings.Height;
-        }
-        FitToScreen();
+        InitWindowSize();
+        Zones.ColumnDefinitions[2].MinWidth = 336;
+        Zones.ColumnDefinitions[0].MinWidth = 480;
+        Zones.SizeChanged += (_, e) => LimitTerminal(e.NewSize.Width);
         SizeChanged += (_, _) => UpdateRail();
         Classes.Set("vault", _settings.Look == "vault");
         App.SetFonts(_settings.UiFont, _settings.LogFont);
@@ -90,7 +88,7 @@ public partial class MainWindow : Window
             ShowInTaskbar = false;
             ShowActivated = false;
             WindowStartupLocation = WindowStartupLocation.Manual;
-            Position = new PixelPoint(-32000, -32000);
+            Position = new PixelPoint(-30000, -30000);
         }
 #endif
         MarkTheme();
@@ -411,15 +409,6 @@ public partial class MainWindow : Window
     static TextBlock NavName(string name) => new() { Text = Upper(name), Classes = { "sectionname" },
         VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
 
-    void FitToScreen()
-    {
-        if (Screens.Primary is not { Scaling: > 0 } screen) return;
-        Width = Math.Min(Width, screen.WorkingArea.Width / screen.Scaling - 16);
-        Height = Math.Min(Height, screen.WorkingArea.Height / screen.Scaling - 42);
-        MinWidth = Math.Min(MinWidth, Width);
-        MinHeight = Math.Min(MinHeight, Height);
-    }
-
     bool? _compactNav;
 
     void UpdateRail()
@@ -682,6 +671,14 @@ public partial class MainWindow : Window
         catch (Exception ex) { SetStatus(Lang.F("Буфер обмена не принял текст: {0}", ex.Message)); }
     }
 
+    // A wide terminal chosen by dragging must leave room for the form after shrinking.
+    void LimitTerminal(double width)
+    {
+        var terminal = Zones.ColumnDefinitions[2];
+        terminal.MaxWidth = _wide || width <= 0 ? double.PositiveInfinity
+            : Math.Max(terminal.MinWidth, width - Zones.ColumnDefinitions[0].MinWidth - 9);
+    }
+
     bool _wide;
 
     /// <summary>The terminal over the whole window - the cards step aside - and back.</summary>
@@ -691,19 +688,12 @@ public partial class MainWindow : Window
         if (LeftZone.Parent is Grid zones)
         {
             LeftZone.IsVisible = !_wide;
+            zones.ColumnDefinitions[0].MinWidth = _wide ? 0 : 480;
             zones.ColumnDefinitions[0].Width = _wide ? new GridLength(0) : GridLength.Star;
             zones.ColumnDefinitions[2].Width = _wide ? GridLength.Star : new GridLength(360);
+            LimitTerminal(zones.Bounds.Width);
         }
         if (WideLogButton.Content is Avalonia.Controls.Shapes.Path sign) sign.Data = Icons.Glyph(_wide ? "minimize-2" : "maximize-2");
     }
 
-    // ------------------------------------------------------------ the end of the window
-
-    void SaveWindow()
-    {
-        if (WindowState != WindowState.Normal) return;
-        _settings.Width = Width;
-        _settings.Height = Height;
-        _settings.Save();
-    }
 }

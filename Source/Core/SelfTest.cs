@@ -54,6 +54,7 @@ public static class SelfTest
         foreach (var check in new (string Name, Action<Report> Body)[]
         {
             ("version", Number),
+            ("window size", WindowSizes),
             ("rights", Rights),
             ("standing", Standing),
             ("describe", Describe),
@@ -207,6 +208,22 @@ public static class SelfTest
             report.Check($"rights: the badge of a window without the rights says what a click does [{(ru ? "ru" : "en")}]",
                 badge is not null && (SystemInfo.Elevated || badge.Tip.Contains(ru ? "Щелчок - перезапустить" : "A click restarts")), badge?.Tip ?? "no badge");
         }
+    }
+
+    static void WindowSizes(Report report)
+    {
+        var frame = new Avalonia.Size(16, 40);
+        var fullHd = MainWindow.AvailableSize(new Avalonia.PixelSize(1920, 1008), 1.5, frame);
+        var uhd = MainWindow.AvailableSize(new Avalonia.PixelSize(3840, 2088), 1.5, frame);
+        report.Check("window: startup and minimum on a roomy desktop",
+            MainWindow.FitSize(default, uhd) == new Avalonia.Size(1280, 720));
+        report.Check("window: work size at 150% on 4K",
+            MainWindow.FitSize(MainWindow.WorkSize, uhd) == new Avalonia.Size(1600, 900));
+        report.Check("window: both sizes respect taskbar, frame and margins on Full HD at 150%",
+            fullHd == new Avalonia.Size(1248, 616) && MainWindow.FitSize(MainWindow.StartSize, fullHd) == fullHd
+            && MainWindow.FitSize(MainWindow.WorkSize, fullHd) == fullHd);
+        report.Check("window: custom sizes above the work preset stay available",
+            MainWindow.FitSize(new Avalonia.Size(1800, 1000), uhd) == new Avalonia.Size(1800, 1000));
     }
 
     static void Number(Report report)

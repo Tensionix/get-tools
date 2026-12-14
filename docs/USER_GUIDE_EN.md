@@ -16,6 +16,8 @@ Audion Get Tools installs, updates, and removes Windows software through WinGet:
 
 The project layout, the services, and the development rules live in the README. That is the technical documentation; it is not repeated here.
 
+**Window size.** Each launch starts at the minimum size of **1280 × 720**. Use **Settings → Window size** to switch to **1600 × 900** or back. You can also drag the window edges to resize it. Sizes are in logical pixels and exclude the frame. On smaller screens the window fits the available desktop, allowing for Windows scaling and the taskbar.
+
 ## The WinGet catalog: sets, install, update
 
 The main window is the catalog: 154 packages in twelve blocks - System, Developer tools, AI, PKMS and notes, Office and documents, Media (images, audio, video), Browsers, VPN and communication, Hardware and utilities, MSVC runtime 2015+ and Advanced: MSVC 2005-2013. A block is a grid of cards with checkboxes; above the list sits a filter by name and ID, every block has `Select block` and `Clear block`, and the `Selection profiles` row on top (Clear, Minimal, Dev, Media, Network) ticks a typical set in one press, after which any card can be changed. `Export YAML` and `Import YAML` in the navigation row save the current ticks to a file and bring them back, even on another machine.

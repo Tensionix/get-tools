@@ -143,6 +143,18 @@ public partial class MainWindow
             themes.Children.Add(Chip(name, _settings.Look == look, "", () => SetTheme(look)));
         Add(themes);
 
+        Open(left, "РАЗМЕР ОКНА");
+        var sizes = Chips();
+        foreach (var size in new[] { StartSize, WorkSize })
+        {
+            var button = new Button { Content = $"{size.Width} × {size.Height}", Classes = { "small" } };
+            Avalonia.Automation.AutomationProperties.SetAutomationId(button, $"window_{size.Width}");
+            button.Click += (_, _) => ChooseSize(size);
+            sizes.Children.Add(button);
+        }
+        Add(sizes);
+        Note("При каждом запуске окно открывается в размере 1280 × 720 или меньше, если на экране мало места.");
+
         var installed = new HashSet<string>(FontManager.Current.SystemFonts.Select(font => font.Name), StringComparer.OrdinalIgnoreCase) { "Inter", "JetBrains Mono" };
         Open(right, "ШРИФТ ОКНА");
         FontRow(WindowFonts.Where(installed.Contains), _settings.UiFont, family => _settings.UiFont = family,
@@ -158,6 +170,7 @@ public partial class MainWindow
         reset.Click += (_, _) =>
         {
             _settings.UiFont = _settings.LogFont = _settings.TargetFolder = "";
+            ChooseSize(StartSize);
             _settings.UiShift = 0;
             _settings.LogSize = Settings.UsualLogSize;
             _settings.Target = "downloads";

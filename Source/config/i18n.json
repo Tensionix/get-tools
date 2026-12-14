@@ -103,6 +103,8 @@
   "Сейчас": { "en": "Now" },
   "Сюда кладутся скачанные файлы, образы и распакованные сборки, когда окно открывается. На время работы папку меняет поле ЗАГРУЗКИ над терминалом.": { "en": "The downloaded files, the images and the unpacked builds go here when the window opens. While it works, the folder is changed by the field DOWNLOADS over the terminal." },
   "ЦВЕТА": { "en": "COLOURS" },
+  "РАЗМЕР ОКНА": { "en": "WINDOW SIZE" },
+  "При каждом запуске окно открывается в размере 1280 × 720 или меньше, если на экране мало места.": { "en": "The window starts at 1280 × 720 each time, or smaller if the screen has less room." },
   "ШРИФТ ОКНА": { "en": "FONT OF THE WINDOW" },
   "Размер — основного текста; названия, подписи и бейджи идут за ним.": { "en": "The size is that of the main text; names, captions and badges follow it." },
   "ШРИФТ ТЕРМИНАЛА": { "en": "FONT OF THE TERMINAL" },

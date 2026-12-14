@@ -8,15 +8,14 @@
   <a href="https://github.com/Tensionix/get-tools/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/Tensionix/get-tools?style=flat-square&color=5fd08a&logo=apache&logoColor=white&cacheSeconds=3600"></a>
 </p>
 
-**Version 4.1.0** · 2026-12-14 · 75.0 MB
+**Version 4.1.0** · 2026-12-14 · 142.2 MB
 
-- [Direct download](https://dl.audion.dev/get-tools/4.1.0/Audion_Get_Tools_v4.1.0.zip) — unmetered, no rate limits
+- [Direct download](https://audion.dev/get/get-tools/4.1.0/Audion_Get_Tools_v4.1.0_Full.zip) — unmetered, no rate limits
 - [Project page](https://audion.dev/downloads/get-tools) — every version and how to install
-- [GitHub release](https://github.com/Tensionix/get-tools/releases/tag/v4.1.0)
 
 <p align="center"><img src="docs/screenshot.png" alt="The program window" width="560"></p>
 
-`SHA-256: bbdeb64d488ca7ad0d5bb15faec43a15ea1e1c6aa8079ef098193e6b6e7566d6`
+`SHA-256: a32c41be2820a30a5b00af969a02a12f565ec3a8ca85dbe2ab6c37b0e9b4bdba`
 
 ---
 

@@ -6,7 +6,7 @@ using System.Text.Json;
 namespace AudionGetTools.Core;
 
 /// <summary>
-/// config\window_settings.json: the look of this window alone - its theme, its language, its size, its fonts -
+/// config\window_settings.json: the look of this window alone - its theme, its language, its fonts -
 /// and where its downloads go by default. Kept apart
 /// from config\gui_settings.json on purpose: that file is the release root the sibling tools
 /// follow, the engine writes it whole in its own shape (Set-AudionSavedReleaseRoot), and a key of
@@ -21,8 +21,6 @@ public sealed class Settings
     /// <summary>"" - none chosen yet: the language of the system is used. "ru" or "en" once a button was pressed.</summary>
     public string Lang { get; set; } = "";
 
-    public double Width { get; set; }
-    public double Height { get; set; }
     public bool CompactNavigation { get; set; }
 
     /// <summary>The fonts of the window and of the terminal by the names of their families; "" - JetBrains Mono, which the program ships.</summary>
